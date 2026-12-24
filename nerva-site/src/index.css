@@ -8,8 +8,7 @@
    No accent colour. The orange on this site lives inside Ryan's renders
    and nowhere else (his call, 24 Dec 2026): no orange buttons, bands,
    traces, icons or focus states. A primary button is black on a light
-   ground and white on a black one. Skin conductance is the heavy ink
-   trace, because it is the signal the ring exists for; pulse is grey.
+   ground and white on a black one.
 
    Type: Hanken Grotesk for everything, set semibold and tight for
    heads. No second face: the mono was taken off the site on 13 Nov
@@ -28,8 +27,6 @@
   --panel:      #161616;   /* a card on black */
   --line:       rgba(0, 0, 0, 0.12);
   --line-2:     rgba(0, 0, 0, 0.2);
-
-  --trace-2:    #8c8c8c;   /* the quieter trace: pulse. 3.4:1 on white */
 
   --accent:     #0b0b0b;   /* primary button */
   --accent-dk:  #333333;   /* the same, under a pointer */
@@ -55,7 +52,7 @@
 
 /* The black ground, and the grey one Finishes sits on. Each re-points the
    tokens, so whatever is inside follows without a rule of its own. */
-.nav, .does, .film, .inside, .cta, .launchbar, .colophon, .shopfoot {
+.nav, .does, .signal__ground, .film, .inside, .cta, .launchbar, .colophon, .shopfoot {
   --paper:   #000000;
   --paper-3: #000000;
   --ink:     #ffffff;
@@ -133,9 +130,7 @@ html { scroll-padding: calc(var(--nav-h) + 20px) 0 96px; }
 }
 .display--light { color: #fff; }
 
-/* a head, one line under it, then the thing itself. Centered over the
-   picture cards; ranged left where the section below it reads left to
-   right (the readout). */
+/* a head, one line under it, then the thing itself, centered. */
 .head {
   max-width: 900px; margin: 0 auto clamp(28px, 3.4vw, 44px);
   text-align: center;
@@ -147,8 +142,6 @@ html { scroll-padding: calc(var(--nav-h) + 20px) 0 96px; }
   text-wrap: pretty;
 }
 .head--light .head__sub { color: var(--ink-2); }
-.head--left { max-width: none; margin-bottom: clamp(32px, 4vw, 56px); text-align: left; }
-.head--left .display { max-width: 17ch; }
 
 /* ============================================================
    BUTTONS
@@ -481,108 +474,42 @@ html { scroll-padding: calc(var(--nav-h) + 20px) 0 96px; }
 }
 
 /* ------------------------------------------------------------
-   THE READOUT
-   Both channels on one white card inside the grey stage, drawn like
-   the screen of the app they will end up in: clean lanes, a reading
-   beside each, a time axis. The pen still lays each trace down once
-   when you reach it; nothing loops, because nothing here is live.
+   THE SIGNAL
+   The skin-conductance record is the edge between white and black, the
+   full width of the window. The headline stands in the quiet part of it.
    ------------------------------------------------------------ */
-.readout { padding: clamp(14px, 2.6vw, 40px); }
-.strip-chart { margin: 0; }
-.strip-chart__sheet {
-  background: #fff;
-  border-radius: var(--radius-md);
-  padding: clamp(18px, 2.6vw, 34px) clamp(18px, 2.8vw, 38px) clamp(12px, 1.6vw, 20px);
+.signal__sky {
+  position: relative;
+  padding: clamp(64px, 7vw, 108px) 0 clamp(120px, 14vw, 210px);
 }
+.signal__sky .wrap { position: relative; }
+.signal__sky .display { font-size: var(--display-size-s); max-width: 9.6em; }
+/* one pixel into the black below, so no seam shows between them */
+.signal__trace {
+  position: absolute; left: 0; bottom: -1px;
+  width: 100%; height: calc(100% - 40px);
+  fill: var(--void);
+}
+.signal__narrow { display: none; }
 
-/* Lanes and the time axis share one key column so every tick lines up
-   with the ink above it. */
-.lane, .strip-chart__foot {
-  display: grid;
-  grid-template-columns: 190px minmax(0, 1fr);
-  gap: clamp(12px, 2vw, 28px);
+.signal__ground { padding: clamp(28px, 3.4vw, 52px) 0 clamp(72px, 9vw, 140px); }
+.signal__words {
+  display: grid; align-items: start;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  column-gap: clamp(32px, 6vw, 96px);
 }
-.lane { position: relative; align-items: center; padding: 16px 0; }
-.lane + .lane { border-top: 1px solid var(--line); }
-.lane__field { position: relative; min-width: 0; }
-.lane__key { min-width: 0; }
-.lane__name { display: block; font-weight: 650; font-size: 1.02rem; letter-spacing: -0.02em; }
-.lane__meta { display: block; margin-top: 3px; font-size: 12.5px; color: var(--ink-3); }
-.lane__val {
-  margin-top: 10px; font-weight: 650; font-size: 1.9rem;
-  letter-spacing: -0.035em; line-height: 1; font-variant-numeric: tabular-nums;
+.signal__words p { margin: 0; text-wrap: pretty; }
+.signal__words .signal__lead {
+  max-width: 24ch;
+  font-size: clamp(1.45rem, 1.15rem + 1.05vw, 2.05rem); line-height: 1.26;
+  font-weight: 500; letter-spacing: -0.024em;
 }
-.lane__val small { font-size: 12px; font-weight: 600; letter-spacing: 0.02em; margin-left: 5px; color: var(--ink-3); }
-
-.lane__trace { width: 100%; display: block; }
-.lane--pulse .lane__trace { height: 76px; }
-.lane--eda   .lane__trace { height: 104px; }
-
-.chart-rest { fill: none; stroke: var(--line-2); stroke-width: 1; stroke-dasharray: 2 6; }
-.chart-ink { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-/* the pulse every ring already reads, thin and grey; the skin signal in
-   heavy ink */
-.chart-ink--pulse { stroke: var(--trace-2); stroke-width: 1.8; }
-.chart-ink--eda   { stroke: var(--ink); stroke-width: 3.2; }
-
-/* one-shot pen stroke, keyed off the section reveal. pathLength="1" on
-   the path normalizes the dash math whatever the geometry is. Linear,
-   because a recorder moves at constant speed. */
-.chart-ink { stroke-dasharray: 1; stroke-dashoffset: 1; }
-.reveal.in .chart-ink { animation: penDraw 1.9s linear forwards; }
-.reveal.in .chart-ink--eda { animation-duration: 2.2s; animation-delay: 0.12s; }
-@keyframes penDraw { to { stroke-dashoffset: 0; } }
-@media (prefers-reduced-motion: reduce) {
-  .chart-ink { stroke-dasharray: none; stroke-dashoffset: 0; }
-  .reveal.in .chart-ink { animation: none; }
+.signal__more { max-width: 50ch; color: var(--ink-2); }
+.signal__words .signal__fine { margin-top: 20px; font-size: 0.88rem; color: var(--ink-3); }
+.signal__fine a {
+  display: inline-block; color: var(--ink);
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px;
 }
-
-/* a note against the biggest rise, placed from the data */
-.lane__mark {
-  position: absolute; top: 2px; z-index: 2;
-  font-size: 12.5px; font-weight: 600; color: var(--ink); white-space: nowrap;
-}
-.lane__mark::after {
-  content: ''; position: absolute; left: 5px; top: 100%;
-  width: 1px; height: 14px; background: currentColor; opacity: 0.45;
-}
-
-/* time axis: a tick per second, labelled every fifth */
-.strip-chart__time {
-  position: relative; height: 26px; margin-top: 2px;
-  border-top: 1px solid var(--line);
-}
-.tick { position: absolute; top: 0; width: 1px; height: 4px; background: var(--line-2); }
-.tick--major { height: 8px; background: rgba(0, 0, 0, 0.35); }
-.tick i {
-  position: absolute; left: 0; top: 11px; transform: translateX(-50%);
-  font-style: normal; font-size: 10.5px; font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  color: var(--ink-3);
-}
-
-.strip-chart__cap {
-  margin: 18px 0 0; max-width: 72ch; padding: 0 clamp(4px, 1vw, 12px);
-  font-size: 13px; line-height: 1.5; color: var(--ink-3);
-}
-
-/* the two notes under the readout, one per channel */
-.sig-notes {
-  display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 4vw, 64px);
-  margin-top: clamp(40px, 5vw, 64px);
-}
-.sig-note h3 {
-  margin: 0; font-weight: 650; font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
-  letter-spacing: -0.022em; display: flex; align-items: center; gap: 12px;
-}
-/* each note opens with a swatch of its own trace: the chart's legend */
-.sig-note__key {
-  width: 40px; height: 16px; flex: none;
-  stroke-linecap: round; stroke-linejoin: round;
-}
-.sig-note--hr  .sig-note__key { stroke: var(--trace-2); stroke-width: 1.8; }
-.sig-note--eda .sig-note__key { stroke: var(--ink); stroke-width: 3; }
-.sig-note p { margin: 12px 0 0; color: var(--ink-2); font-size: 1.02rem; line-height: 1.6; max-width: 48ch; }
 
 /* ============================================================
    CINEMATIC SENSOR FILM (scroll-scrubbed)
@@ -989,6 +916,9 @@ html { scroll-padding: calc(var(--nav-h) + 20px) 0 96px; }
    ============================================================ */
 
 @media (max-width: 1080px) {
+  /* keeps the headline inside the calm half of the record */
+  .signal__sky .display { font-size: min(var(--display-size-s), 4.9vw); }
+
   .nav__links { display: none; }
   .nav__toggle { display: flex; }
 
@@ -1033,6 +963,14 @@ html { scroll-padding: calc(var(--nav-h) + 20px) 0 96px; }
 
 /* narrower than a tablet: the render goes on top and the words under it */
 @media (max-width: 760px) {
+  /* no room beside the headline: the record gets its own height under it */
+  .signal__sky { padding-bottom: clamp(230px, 64vw, 380px); }
+  .signal__trace { height: clamp(220px, 60vw, 360px); }
+  .signal__sky .display { font-size: var(--display-size-s); }
+  .signal__wide { display: none; }
+  .signal__narrow { display: inline; }
+  .signal__words { grid-template-columns: minmax(0, 1fr); row-gap: 28px; }
+
   .inside__grid { grid-template-columns: 1fr; gap: 44px; }
   .inside__aside { position: static; }
   .inside__stage { max-width: 560px; }
@@ -1059,19 +997,6 @@ html { scroll-padding: calc(var(--nav-h) + 20px) 0 96px; }
 
 
   :root { --radius-lg: 22px; }
-
-  .sig-notes { grid-template-columns: 1fr; gap: 32px; }
-
-  /* the readout keeps its lanes, but the key sits above the trace and the
-     reading moves up beside the channel name */
-  .readout { padding: 10px; }
-  .lane, .strip-chart__foot { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-  .strip-chart__foot > :first-child { display: none; }
-  .lane__key { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: 14px; }
-  .lane__name, .lane__meta { grid-column: 1; }
-  .lane__val { grid-column: 2; grid-row: 1 / span 2; align-self: center; margin-top: 0; font-size: 1.5rem; }
-  .lane--pulse .lane__trace { height: 62px; }
-  .lane--eda .lane__trace { height: 82px; }
 
   .swatch { width: 46px; height: 46px; }
   .cards { grid-auto-columns: 80%; margin: 0 -20px; padding: 0 20px 6px; scroll-padding: 0 20px; }
