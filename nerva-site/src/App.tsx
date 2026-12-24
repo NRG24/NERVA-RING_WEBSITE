@@ -901,13 +901,12 @@ function App() {
         <Hero />
 
         {/* ---------------- WHAT IT DOES ----------------
-            Black, cut hard against the hero's orange: a centered head with
+            Black, cut hard against the hero film: a centered head with
             one stress response running behind it, then the three things it
             does as picture cards. */}
         <section className="section does" id="does">
           {/* a stress response drawn across the page at the title's height,
-              in the sun orange, the colour skin conductance has everywhere
-              on the site */}
+              in plain white */}
           {/* held until it is a third of the way up the screen, so the pen
               runs while you are looking at it, not while it is still at the
               bottom edge */}

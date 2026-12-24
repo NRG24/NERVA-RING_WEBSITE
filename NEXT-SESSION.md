@@ -65,7 +65,7 @@ under 1080px. Every light section opens with a **centered** `.head`.
    screen: headline centred at the top, the ring landing on its podium in
    the middle, buttons at the foot ("Get launch updates" full width, then
    "See what's inside" / "See the prototype"). No eyebrow, no mono text, no
-   scrim, no scroll cue. The secondary buttons are filled orange because
+   scrim, no scroll cue. The secondary buttons are filled white because
    the podium edge ran through their text when they were outlines.
    **Nav over the film:** the hero slides up under the sticky nav.
    `App.tsx` keeps `.nav--over` on the header (transparent, white wordmark,
@@ -126,7 +126,7 @@ under 1080px. Every light section opens with a **centered** `.head`.
    width with a spotlight driven by tabs; Ryan preferred cards. **Better
    picture to ask Ryan for:** a Body/steps screen or the ring on a hand for
    the third card.
-   **The title trace** (`.does__trace`): one orange skin-conductance line
+   **The title trace** (`.does__trace`): one white skin-conductance line
    across the page at the title's height, masked out behind the words, with
    a small response left of the title and the big one right of it. It is the
    same rise/decay model as the readout, placed by hand (`titleTrace()`), with
@@ -137,7 +137,7 @@ under 1080px. Every light section opens with a **centered** `.head`.
    ~69% at 1440px. Its `Reveal` waits until it is a third of the way up the
    screen (`margin` prop) so the draw happens while you look at it.
 3. **`#signals`.** The EDA readout: both traces on a white card inside a grey
-   stage, drawn like an app screen (ink PPG + orange EDA, generated from a
+   stage, drawn like an app screen (grey PPG + heavy ink EDA, generated from a
    seeded RNG so they never repeat). Caption under it says it is modeled, not
    recorded. Then the two notes, each keyed by a swatch of its own trace.
    White ground, left-aligned head.
@@ -221,29 +221,32 @@ caption and the build ledger were left as they were.
 way in (`convert in.jpg -auto-orient -strip ... out.webp`) and never commit
 the original JPEGs.
 
-## The look: three grounds (24 Dec 2026)
-Taken from Ryan's films and logo. Every section is one flat colour and the
-sections meet at **hard edges**, no fades between them:
+## The look: black, white, grey (24 Dec 2026)
+**No orange in the interface.** Ryan, the day the orange films went in:
+"Try not to overdo the orange accent. Limit orange to the renders but don't
+add it." So the orange lives inside his films and stills and nowhere else:
+no orange buttons, bands, traces, icons, focus rings or selection. A first
+pass had all of those; don't bring them back.
+
+Every section is one flat ground and they meet at **hard edges**, no fades:
 - **Black** `#000`: nav, What it does, the exploded film, Inside, signup,
   launch bar, footer.
 - **White**: Signals, Progress, Questions and the reading pages.
-- **Sun orange** `--sun: #e56b2e` (sampled from the disc in the outro film):
-  the hero's own colour, and the Finishes band.
+- **Light grey** `#ededed`: Finishes.
 
-Orange means one of two things: press this, or skin conductance. It is the
-only accent; the pulse trace is plain ink. **Type on orange is black**
-(6.5:1; white is only 3.2:1). Orange type on white uses `--sun-ink: #b4450f`.
-The hero headline is white because the film's wall behind it is much darker
-than the sun colour. The nav button is an outline until hovered, so a screen
-never shows two orange buttons.
+A primary button is black on a light ground and white on a black one. The
+nav button is an outline until hovered, so a screen never shows two filled
+buttons for the same thing. On the readout, skin conductance is the heavy
+ink trace and pulse is thin grey (`--trace-2`).
 
-Dark and orange sections re-point the tokens (`--paper`, `--ink`, `--line`,
+Dark sections re-point the tokens (`--paper`, `--ink`, `--line`,
 `--accent`...) on the section class. To change a ground, change the scope at
 the top of `index.css`, not the parts inside it.
 
 **The mark** is `src/Mark.tsx`, an inline SVG traced from Ryan's logo (ring
 with one wave through it) that takes `currentColor`. The favicons and touch
-icon are the same mark.
+icon are the same mark: white on a black tile, and the svg follows the
+browser's light or dark tab strip.
 
 **Almond and the other trial schemes are gone** (`?palette=`,
 `src/palette.ts`, every `data-palette` rule). They were live until this

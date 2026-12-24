@@ -1,16 +1,15 @@
 /* ============================================================
    NERVA Ring · product page
 
-   Three grounds, all taken from Ryan's films (24 Dec 2026): the black
-   the ring turns in, the orange of the sun that rises behind it, and a
-   plain white. They meet on hard edges, the way the sun's disc does; no
-   section fades into the next. The renders and films do the selling;
-   copy stays short.
+   Black, white and a light grey, meeting on hard edges; no section
+   fades into the next. The renders and films do the selling; copy stays
+   short.
 
-   One accent. The orange (--sun, sampled off the disc in the outro
-   film) is the thing to press, and it is skin conductance wherever
-   there is a trace, because that is the signal the ring exists for.
-   Everything else is black, white or a grey between them.
+   No accent colour. The orange on this site lives inside Ryan's renders
+   and nowhere else (his call, 24 Dec 2026): no orange buttons, bands,
+   traces, icons or focus states. A primary button is black on a light
+   ground and white on a black one. Skin conductance is the heavy ink
+   trace, because it is the signal the ring exists for; pulse is grey.
 
    Type: Hanken Grotesk for everything, set semibold and tight for
    heads. No second face: the mono was taken off the site on 13 Nov
@@ -18,10 +17,6 @@
    ============================================================ */
 
 :root {
-  --sun:        #e56b2e;   /* black type on it is 6.5:1, white only 3.2:1, so type on it is black */
-  --sun-lift:   #f28349;   /* the same, under a pointer */
-  --sun-ink:    #b4450f;   /* the same hue, dark enough to set type in on white */
-
   --paper:      #ffffff;   /* page ground */
   --paper-2:    #f3f3f3;   /* section tint */
   --paper-3:    #ffffff;   /* kept for the store and legal sheets */
@@ -34,9 +29,11 @@
   --line:       rgba(0, 0, 0, 0.12);
   --line-2:     rgba(0, 0, 0, 0.2);
 
-  --accent:     var(--sun);       /* primary button */
-  --accent-dk:  var(--sun-lift);
-  --accent-ink: #000000;          /* the type on it */
+  --trace-2:    #8c8c8c;   /* the quieter trace: pulse. 3.4:1 on white */
+
+  --accent:     #0b0b0b;   /* primary button */
+  --accent-dk:  #333333;   /* the same, under a pointer */
+  --accent-ink: #ffffff;   /* the type on it */
 
   --studio:     #7c8085;   /* the gray the product renders were shot against */
 
@@ -56,8 +53,8 @@
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* The two coloured grounds. Each re-points the tokens, so whatever is
-   inside follows without a rule of its own. */
+/* The black ground, and the grey one Finishes sits on. Each re-points the
+   tokens, so whatever is inside follows without a rule of its own. */
 .nav, .does, .film, .inside, .cta, .launchbar, .colophon, .shopfoot {
   --paper:   #000000;
   --paper-3: #000000;
@@ -66,20 +63,16 @@
   --ink-3:   rgba(255, 255, 255, 0.62);
   --line:    rgba(255, 255, 255, 0.14);
   --line-2:  rgba(255, 255, 255, 0.26);
+  --accent:  #ffffff;
+  --accent-dk: #d6d6d6;
+  --accent-ink: #000000;
   background: #000;
   color: var(--ink);
 }
 .finish {
-  --ink:     #000000;
-  --ink-2:   rgba(0, 0, 0, 0.84);
-  --ink-3:   rgba(0, 0, 0, 0.8);
-  --line:    rgba(0, 0, 0, 0.22);
-  --line-2:  rgba(0, 0, 0, 0.3);
-  --accent:  #000000;
-  --accent-dk: #2b2b2b;
-  --accent-ink: #ffffff;
-  background: var(--sun);
-  color: var(--ink);
+  --paper:   #ededed;
+  --ink-3:   #5c5c5c;
+  background: var(--paper);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -103,7 +96,7 @@ body {
 img { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
 
-::selection { background: var(--sun); color: #000; }
+::selection { background: var(--ink); color: var(--paper); }
 
 .sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -238,9 +231,9 @@ html { scroll-padding: calc(var(--nav-h) + 20px) 0 96px; }
 }
 @media (hover: hover) { .nav__links a:hover { color: var(--ink); } }
 .nav__right { display: flex; align-items: center; gap: 12px; }
-/* an outline, so there is one orange button on screen: the launch bar's */
+/* an outline, so there is one filled button on screen: the launch bar's */
 .nav__right .btn--accent { background: transparent; color: var(--ink); border-color: var(--line-2); }
-@media (hover: hover) { .nav__right .btn--accent:hover { background: var(--sun); color: #000; border-color: var(--sun); } }
+@media (hover: hover) { .nav__right .btn--accent:hover { background: #fff; color: #000; border-color: #fff; } }
 .nav__toggle {
   display: none; background: none; border: 0; color: var(--ink);
   width: 44px; height: 44px; align-items: center; justify-content: center; cursor: pointer;
@@ -341,12 +334,12 @@ html { scroll-padding: calc(var(--nav-h) + 20px) 0 96px; }
 .hero__pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .hero__acts .btn { min-width: 0; letter-spacing: 0; }
 .hero__cta { --pad-y: 17px; font-size: 16px; background: #000; color: #fff; }
-/* filled, not see-through: the podium's edge runs behind them and would
-   rule a line through the words */
-.hero__alt { --pad-y: 14px; --pad-x: 8px; font-size: 14.5px; border: 1.5px solid #000; background: var(--sun); color: #000; }
+/* white and filled, not see-through: the podium's edge runs behind them
+   and would rule a line through the words */
+.hero__alt { --pad-y: 14px; --pad-x: 8px; font-size: 14.5px; background: #fff; color: #000; }
 @media (hover: hover) {
   .hero__cta:hover { background: #2b2b2b; }
-  .hero__alt:hover { background: #000; color: #fff; }
+  .hero__alt:hover { background: #dedede; }
 }
 /* a short laptop window: slimmer buttons, so the ring stands clear of them */
 @media (max-height: 800px) {
@@ -385,7 +378,7 @@ html { scroll-padding: calc(var(--nav-h) + 20px) 0 96px; }
 
 /* ------------------------------------------------------------
    WHAT IT DOES
-   Black, cut hard against the hero's orange. The app films were shot on
+   Black, cut hard against the hero film. The app films were shot on
    black, so the phones come straight up out of the ground.
    ------------------------------------------------------------ */
 .does { --does-top: clamp(64px, 8vw, 120px); }
@@ -423,7 +416,7 @@ html { scroll-padding: calc(var(--nav-h) + 20px) 0 96px; }
 .does__trace.in svg { animation: traceWipe 2.4s linear 0.2s forwards; }
 @keyframes traceWipe { to { clip-path: inset(-24px 0 -24px 0); } }
 .does__trace-ink {
-  fill: none; stroke: var(--sun); stroke-width: 2.5;
+  fill: none; stroke: #fff; stroke-width: 2.5;
   stroke-linecap: round; stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
 }
@@ -520,7 +513,6 @@ html { scroll-padding: calc(var(--nav-h) + 20px) 0 96px; }
   letter-spacing: -0.035em; line-height: 1; font-variant-numeric: tabular-nums;
 }
 .lane__val small { font-size: 12px; font-weight: 600; letter-spacing: 0.02em; margin-left: 5px; color: var(--ink-3); }
-.lane--eda .lane__val { color: var(--sun-ink); }
 
 .lane__trace { width: 100%; display: block; }
 .lane--pulse .lane__trace { height: 76px; }
@@ -528,10 +520,10 @@ html { scroll-padding: calc(var(--nav-h) + 20px) 0 96px; }
 
 .chart-rest { fill: none; stroke: var(--line-2); stroke-width: 1; stroke-dasharray: 2 6; }
 .chart-ink { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-/* the pulse every ring already reads, in plain ink; the skin signal in the
-   one colour on the sheet */
-.chart-ink--pulse { stroke: var(--ink); stroke-width: 1.8; }
-.chart-ink--eda   { stroke: var(--sun); stroke-width: 3.2; }
+/* the pulse every ring already reads, thin and grey; the skin signal in
+   heavy ink */
+.chart-ink--pulse { stroke: var(--trace-2); stroke-width: 1.8; }
+.chart-ink--eda   { stroke: var(--ink); stroke-width: 3.2; }
 
 /* one-shot pen stroke, keyed off the section reveal. pathLength="1" on
    the path normalizes the dash math whatever the geometry is. Linear,
@@ -548,7 +540,7 @@ html { scroll-padding: calc(var(--nav-h) + 20px) 0 96px; }
 /* a note against the biggest rise, placed from the data */
 .lane__mark {
   position: absolute; top: 2px; z-index: 2;
-  font-size: 12.5px; font-weight: 600; color: var(--sun-ink); white-space: nowrap;
+  font-size: 12.5px; font-weight: 600; color: var(--ink); white-space: nowrap;
 }
 .lane__mark::after {
   content: ''; position: absolute; left: 5px; top: 100%;
@@ -588,8 +580,8 @@ html { scroll-padding: calc(var(--nav-h) + 20px) 0 96px; }
   width: 40px; height: 16px; flex: none;
   stroke-linecap: round; stroke-linejoin: round;
 }
-.sig-note--hr  .sig-note__key { stroke: var(--ink); stroke-width: 1.8; }
-.sig-note--eda .sig-note__key { stroke: var(--sun); stroke-width: 3; }
+.sig-note--hr  .sig-note__key { stroke: var(--trace-2); stroke-width: 1.8; }
+.sig-note--eda .sig-note__key { stroke: var(--ink); stroke-width: 3; }
 .sig-note p { margin: 12px 0 0; color: var(--ink-2); font-size: 1.02rem; line-height: 1.6; max-width: 48ch; }
 
 /* ============================================================
@@ -666,7 +658,7 @@ html { scroll-padding: calc(var(--nav-h) + 20px) 0 96px; }
 }
 .film__parts b { font-weight: 650; color: #fff; }
 .film__progress { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255, 255, 255, 0.14); }
-.film__progress span { display: block; height: 100%; width: 100%; background: var(--sun); transform-origin: left center; }
+.film__progress span { display: block; height: 100%; width: 100%; background: #fff; transform-origin: left center; }
 
 /* ============================================================
    INSIDE THE BAND (black)
@@ -704,8 +696,8 @@ html { scroll-padding: calc(var(--nav-h) + 20px) 0 96px; }
    FINISHES
    Laid out like the product page in the references: the render large,
    and beside it the name, the swatches, the chosen finish, and the one
-   thing you can do about it. On the sun orange, which is where the films
-   put the black ring too.
+   thing you can do about it. On light grey, so it stands off the
+   white sections either side.
    ============================================================ */
 .config {
   display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
@@ -739,7 +731,7 @@ html { scroll-padding: calc(var(--nav-h) + 20px) 0 96px; }
   box-shadow: none;
   transition: box-shadow 0.18s var(--ease), transform 0.18s var(--ease);
 }
-.swatch[aria-pressed='true'] { box-shadow: 0 0 0 4px var(--sun), 0 0 0 6.5px var(--ink); }
+.swatch[aria-pressed='true'] { box-shadow: 0 0 0 4px var(--paper), 0 0 0 6.5px var(--ink); }
 @media (hover: hover) { .swatch:hover { transform: scale(1.05); } }
 /* the swatches double as a vote: whichever one is picked goes in with
    the signup as fields[finish] */
@@ -749,7 +741,7 @@ html { scroll-padding: calc(var(--nav-h) + 20px) 0 96px; }
 .tally__bar { display: flex; gap: 4px; }
 .tally__seg { height: 6px; flex: 1; border-radius: 3px; background: rgba(0, 0, 0, 0.18); }
 .tally__seg--done { background: #000; }
-.tally__seg--wip { background: #fff; }
+.tally__seg--wip { background: #7a7a7a; }
 .statusline__read { margin: 14px 0 0; font-size: 14.5px; line-height: 1.55; color: var(--ink-2); }
 .statusline__read b { color: var(--ink); font-weight: 650; }
 
@@ -867,7 +859,7 @@ html { scroll-padding: calc(var(--nav-h) + 20px) 0 96px; }
 }
 .signup input::placeholder { color: rgba(255, 255, 255, 0.58); }
 .signup input:focus-visible { outline: 2.5px solid #fff; outline-offset: 2px; }
-.signup input:focus { border-color: var(--sun); }
+.signup input:focus { border-color: #fff; }
 .signup input[aria-invalid='true'] { border-color: #ff6a5e; }
 .signup__err { margin: 12px 0 0; max-width: 46ch; font-size: 14.5px; color: #ffb3ac; }
 .cta__fine {

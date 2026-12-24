@@ -38,7 +38,7 @@
 .scr__dim { stroke: var(--ink-3); stroke-width: 1.2; fill: none; }
 .scr__half { stroke: var(--ink-3); stroke-width: 1.2; stroke-dasharray: 2 4; fill: none; }
 .scr__trace {
-  stroke: var(--sun); stroke-width: 3.2; fill: none;
+  stroke: var(--ink); stroke-width: 3.2; fill: none;
   stroke-linecap: round; stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
 }
@@ -134,7 +134,7 @@
    ============================================================ */
 .lost { padding: clamp(56px, 9vw, 128px) 0 clamp(64px, 9vw, 120px); min-height: calc(100svh - var(--nav-h) - 120px); }
 .lost__trace { display: block; width: 100%; max-width: 560px; height: 40px; margin-bottom: 28px; }
-.lost__trace path { stroke: var(--sun); stroke-width: 2.4; fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.lost__trace path { stroke: var(--ink); stroke-width: 2.4; fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; }
 .lost__title { margin: 0; font-weight: 600; font-size: var(--display-size); line-height: 1.04; letter-spacing: -0.04em; text-wrap: balance; max-width: 14ch; }
 .lost__lede { margin: 20px 0 0; max-width: 46ch; font-size: clamp(1.05rem, 1rem + 0.3vw, 1.2rem); line-height: 1.55; color: var(--ink-2); }
 .lost__links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; margin-top: 32px; }

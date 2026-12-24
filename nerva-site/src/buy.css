@@ -4,7 +4,7 @@
    imported first). Only the shop-specific furniture lives here.
    ============================================================ */
 
-/* preview strip: the black status strip's twin, marked amber so nobody
+/* preview strip: the black status strip's twin, marked with a dot so nobody
    mistakes this page for a working shop */
 .shopbar {
   display: flex; align-items: center; justify-content: center; gap: 10px;
@@ -13,7 +13,7 @@
   padding: 9px 16px;
 }
 .shopbar__dot {
-  width: 8px; height: 8px; border-radius: 50%; background: var(--sun); flex: none;
+  width: 8px; height: 8px; border-radius: 50%; background: #fff; flex: none;
 }
 
 .shop { padding-bottom: clamp(40px, 6vw, 72px); }

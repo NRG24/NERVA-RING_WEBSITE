@@ -1,7 +1,7 @@
 /* The NERVA mark: the ring, face on, with one stress response running
    through it. Traced from Ryan's artwork (the still at the end of the
    outro film). It takes the colour of the text beside it. The favicons in
-   public/ are the same drawing in the sun orange. */
+   public/ are the same drawing. */
 export function Mark({ size = 26 }: { size?: number }) {
   return (
     <svg className="brand__mark" width={size} height={size} viewBox="0 0 100 100" fill="none" stroke="currentColor" aria-hidden="true">
