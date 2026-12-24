@@ -352,6 +352,7 @@ live, deploy that build. (Tags could not be pushed from the cloud session;
 | `0a480d9` | Design cleanup + every image as WebP (PR #14) |
 | `d5e9bb8` | Newsreader headline experiment. Never went live; Ryan read it as B2B |
 | `3b9cdbd` | Product-page rebuild after the Ultrahuman references, old hero film |
+| `97f765a` | The almond site, live 13 Nov to 24 Dec 2026. Also kept as the branch `archive/almond-live-until-2026-12-24`: leave that branch alone |
 
 The old hero files (`ring_void_16x9_0001-0400.mp4`,
 `ring_03_black_glass_web.webp`) left `public/` with the new hero; they live on
