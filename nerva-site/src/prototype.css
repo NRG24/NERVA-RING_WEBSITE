@@ -3,8 +3,7 @@
    A build update set like a page of a magazine: the headline left
    with its lede beside it, the bench photo large with the in-hand
    shot and the caption next to it, then the three stages ahead,
-   and the signup band. Imported after index.css, and the
-   page is always on the almond scheme (prototype.html sets it).
+   and the signup band. Imported after index.css.
    ============================================================ */
 
 .proto { padding-top: clamp(40px, 5vw, 72px); }
@@ -47,7 +46,7 @@
 .proto__photo {
   width: 100%; height: auto;
   border-radius: var(--radius-lg);
-  /* the table's own grey, so nothing flashes almond while it decodes */
+  /* the table's own grey, so nothing flashes white while it decodes */
   background: #3a3a3c;
 }
 .proto__photo--main { grid-column: 1; grid-row: 1 / span 2; }

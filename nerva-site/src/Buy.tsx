@@ -1,3 +1,4 @@
+import { Mark } from './Mark.tsx'
 import { useEffect, useMemo, useState } from 'react'
 import ringGraphite from './assets/ring-graphite.webp'
 import ringGold from './assets/ring-gold2.webp'
@@ -114,7 +115,7 @@ export default function Buy() {
       <header className="nav">
         <div className="nav__inner">
           <a className="brand" href="/" aria-label="NERVA Ring home">
-            <img className="brand__mark" src="/favicon.png" alt="" width={24} height={24} />
+            <Mark />
             NERVA Ring
           </a>
           <a className="btn btn--ghost" href="/">Back to the build</a>
@@ -303,7 +304,7 @@ export default function Buy() {
       <footer className="shopfoot">
         <div className="wrap shopfoot__inner">
           <a className="brand" href="/">
-            <img className="brand__mark" src="/favicon.png" alt="" width={24} height={24} />
+            <Mark />
             NERVA Ring
           </a>
           <p>

@@ -63,7 +63,7 @@
   letter-spacing: -0.022em;
   color: var(--ink) !important;
   padding-left: clamp(16px, 2vw, 22px);
-  border-left: 3px solid var(--gold);
+  border-left: 3px solid var(--sun);
 }
 
 /* ---------- third parties ---------- */
