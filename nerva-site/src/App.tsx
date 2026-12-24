@@ -43,85 +43,11 @@ function Reveal({ children, className = '', delay = 0, margin = '0px 0px -6% 0px
   )
 }
 
-/* ---------- chart-recorder strip ----------
-   Both traces are generated rather than drawn by hand, because the thing
-   that makes a real recording look real is that it never repeats. Seeded,
-   so every render is the same sheet. */
-const SPAN = 1000        // svg user units across the strip
-const WINDOW_S = 14      // seconds of record the strip holds
-
-function rng(seed: number) {
-  let s = seed >>> 0
-  return () => {
-    s = (Math.imul(s, 1664525) + 1013904223) >>> 0
-    return s / 4294967296
-  }
-}
-
-/* PPG pulse. The beat-to-beat interval moves a few percent either way,
-   which is not decoration: that variation IS the HRV the ring reports. */
-function pulsePath(mid = 60) {
-  const r = rng(7)
-  const beat = (SPAN / WINDOW_S) * (60 / 72)   // 72 bpm at this paper speed
-  let d = `M0 ${mid}`
-  let x = 0
-  while (x < SPAN) {
-    const rr = beat * (0.88 + r() * 0.24)
-    const a = 0.86 + r() * 0.28                // and no two beats are the same height
-    const foot = x + rr * 0.24
-    const peak = x + rr * 0.36
-    const dip = x + rr * 0.53
-    const notch = x + rr * 0.69
-    const end = x + rr
-    const yUp = mid - 40 * a
-    const yDip = mid + 13 * a
-    const yNotch = mid - 11 * a
-    const f = (n: number) => n.toFixed(1)
-    d +=
-      ` L${f(foot)} ${mid}` +
-      ` C${f(foot + rr * 0.04)} ${mid} ${f(peak - rr * 0.04)} ${f(yUp)} ${f(peak)} ${f(yUp)}` +
-      ` C${f(peak + rr * 0.05)} ${f(yUp)} ${f(dip - rr * 0.05)} ${f(yDip)} ${f(dip)} ${f(yDip)}` +
-      ` C${f(dip + rr * 0.05)} ${f(yDip)} ${f(notch - rr * 0.05)} ${f(yNotch)} ${f(notch)} ${f(yNotch)}` +
-      ` C${f(notch + rr * 0.06)} ${f(yNotch)} ${f(end - rr * 0.1)} ${mid} ${f(end)} ${mid}`
-    x = end
-  }
-  return d
-}
-
-/* Skin conductance: a slow tonic climb with phasic responses on top. Each
-   response rises fast and decays slowly, which is the asymmetry that makes
-   an EDA trace look like EDA and not like a sine wave. */
-function edaTrace(rest = 110) {
-  const r = rng(23)
-  const bursts: { at: number; amp: number }[] = []
-  let x = 70
-  while (x < SPAN - 130) {
-    bursts.push({ at: x, amp: 22 + r() * 42 })
-    x += 115 + r() * 175
-  }
-  const pts: string[] = []
-  for (let px = 0; px <= SPAN; px += 4) {
-    let y = rest - 5 * Math.sin(px / 240) - px * 0.013   // tonic drift
-    for (const b of bursts) {
-      const t = px - b.at
-      if (t < 0) continue
-      y -= b.amp * (1 - Math.exp(-t / 13)) * Math.exp(-t / 72) * 1.72
-    }
-    pts.push(`${px} ${Math.max(16, y).toFixed(1)}`)
-  }
-  const biggest = bursts.reduce((m, b) => (b.amp > m.amp ? b : m), bursts[0])
-  return {
-    d: 'M' + pts.join(' L'),
-    markPct: ((biggest.at + 26) / SPAN) * 100,
-  }
-}
-
-const PULSE_D = pulsePath()
-const EDA = edaTrace()
+const SPAN = 1000        // svg user units across the title trace
 
 /* The line behind the What it does title: one skin-conductance record,
    placed rather than random, so each response lands clear of the title.
-   Same model as edaTrace: a fast rise, a slow decay, on a slowly drifting
+   It has the shape of a real one: a fast rise, a slow decay, on a slowly drifting
    tonic level. The middle of the line is masked out in CSS where the title
    sits. The title covers 38 to 62% of a desktop and 23 to 77% of a small
    phone, so there are two placements, one per breakpoint. */
@@ -141,100 +67,6 @@ function titleTrace(bursts: { at: number; amp: number }[]) {
 }
 const TITLE_TRACE_WIDE = titleTrace([{ at: 150, amp: 9 }, { at: 790, amp: 50 }])
 const TITLE_TRACE_NARROW = titleTrace([{ at: 70, amp: 12 }, { at: 850, amp: 50 }])
-
-/* a tick per second, labelled every fifth */
-const TICKS = Array.from({ length: WINDOW_S + 1 }, (_, s) => ({
-  s,
-  pct: (s / WINDOW_S) * 100,
-  major: s % 5 === 0,
-}))
-
-/* Legend keys for the two notes under the strip: a swatch of each trace in
-   its own ink, one beat and one skin-conductance response, rather than a
-   stock heart and zigzag. They say which line on the sheet each note is
-   about. */
-function PulseKey() {
-  return (
-    <svg className="sig-note__key" viewBox="0 0 40 16" fill="none" aria-hidden="true">
-      <path d="M0 10 H9 C10.5 10 11.5 2 13 2 C14.5 2 15.5 13 17 13 C18.5 13 19.3 7 20.8 7 C22.3 7 23.5 10 26 10 H40" />
-    </svg>
-  )
-}
-function EdaKey() {
-  return (
-    <svg className="sig-note__key" viewBox="0 0 40 16" fill="none" aria-hidden="true">
-      <path d="M0 13 H8 C11 13 11.5 3 15 3 C20 3 26 10.5 40 11.5" />
-    </svg>
-  )
-}
-
-
-function SignalInstrument() {
-  return (
-    <figure className="strip-chart">
-      <div
-        className="strip-chart__sheet"
-        role="img"
-        aria-label="An illustration of two sensor channels. The upper channel is a pulse trace at about 72 beats per minute, with the interval between beats varying slightly. The lower channel is skin conductance around 4.6 microsiemens, drifting slowly upward with several sharp rises that decay away, the largest of them marked as a spontaneous skin-conductance response."
-      >
-        <div className="strip-chart__body">
-          <div className="lane lane--pulse">
-            <div className="lane__key">
-              <span className="lane__name">Pulse</span>
-              <span className="lane__meta">PPG · 530 + 660 nm</span>
-              <div className="lane__val">72<small>bpm</small></div>
-            </div>
-            <div className="lane__field">
-              <svg className="lane__trace" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
-                <path className="chart-rest" d="M0 60 L1000 60" />
-                <path className="chart-ink chart-ink--pulse" pathLength={1} d={PULSE_D} />
-              </svg>
-            </div>
-          </div>
-
-          <div className="lane lane--eda">
-            <div className="lane__key">
-              <span className="lane__name">Electrodermal activity</span>
-              <span className="lane__meta">GSR · 2 gold electrodes</span>
-              <div className="lane__val">4.6<small>µS</small></div>
-            </div>
-            <div className="lane__field">
-              <span className="lane__mark" style={{ left: `${EDA.markPct}%` }}>
-                spontaneous SCR
-              </span>
-              <svg className="lane__trace" viewBox="0 0 1000 130" preserveAspectRatio="none" aria-hidden="true">
-                <path className="chart-rest" d="M0 110 L1000 110" />
-                <path className="chart-ink chart-ink--eda" pathLength={1} d={EDA.d} />
-              </svg>
-            </div>
-          </div>
-
-          <div className="strip-chart__foot" aria-hidden="true">
-            <div />
-            <div className="strip-chart__time">
-              {TICKS.map((t) => (
-                <span
-                  key={t.s}
-                  className={`tick ${t.major ? 'tick--major' : ''}`}
-                  style={{ left: `${t.pct}%` }}
-                >
-                  {t.major && <i>{t.s}s</i>}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-      {/* The traces are modeled, not recorded, and the page says so right
-          under them. Delete this line the day the readout is a real capture
-          off the ring. */}
-      <figcaption className="strip-chart__cap">
-        Illustration, not a recording. Both traces are modeled from how each
-        signal behaves; the ring’s firmware isn’t reading live data yet.
-      </figcaption>
-    </figure>
-  )
-}
 
 /* ---------- HERO ----------
    The layout is the one Ryan chose from makoma.io (13 Nov 2026): the film
@@ -323,6 +155,33 @@ function Hero() {
         </div>
       </div>
     </section>
+  )
+}
+
+/* ---------- the two sensors ----------
+   Ryan's `nerva_air_levitate_ceramic_alpha`, laid on white and cropped to
+   the ring's path. It rises from behind the section's bottom edge, turns,
+   and stops with both gold electrodes and the optical sensor facing out:
+   the two things the copy beside it is about. */
+function SensorFilm() {
+  const film = usePlayOnce(0.45)
+  const alt = 'The NERVA Ring in black ceramic, tilted to show the inside of the band: two round gold electrodes with the lit optical sensor between them.'
+  if (!film.show) return <img className="sense__film" src="/nerva-rise-still.webp" width={1036} height={1084} loading="lazy" alt={alt} />
+  return (
+    <video
+      ref={film.ref}
+      className="sense__film"
+      src="/nerva-rise.mp4"
+      poster="/nerva-rise-poster.webp"
+      width={1036}
+      height={1084}
+      onError={film.fail}
+      muted
+      playsInline
+      preload="metadata"
+      disablePictureInPicture
+      aria-label={alt}
+    />
   )
 }
 
@@ -961,37 +820,37 @@ function App() {
           </div>
         </section>
 
-        {/* ---------------- TWO SIGNALS ---------------- */}
-        <section className="section" id="signals">
-          <div className="wrap">
-            <Reveal className="head head--left">
-              <h2 className="display">
-                Your electrodermal activity is a hidden window into your nervous system.
-              </h2>
-            </Reveal>
-
-            <Reveal className="stage readout">
-              <SignalInstrument />
-            </Reveal>
-
-            <div className="sig-notes">
-              <Reveal className="sig-note sig-note--hr">
-                <h3><PulseKey />The heart</h3>
-                <p>
-                  Optical PPG reads pulse and blood oxygen off the finger, a dense,
-                  well-perfused site that gives clean signal. Most rings already measure
-                  it. So does NERVA.
-                </p>
+        {/* ---------------- TWO SIGNALS ----------------
+            Words left, the ring right, standing on the edge of the black
+            film below. Skin conductance leads because it is what the ring
+            is for; the pulse is the smaller note after it. The last line
+            is the page's word that nothing is being read yet: keep it
+            until the firmware does. */}
+        <section className="section sense" id="signals">
+          <div className="wrap sense__in">
+            <div className="sense__words">
+              <Reveal>
+                <h2 className="display">
+                  Your electrodermal activity is a hidden window into your nervous system.
+                </h2>
               </Reveal>
-              <Reveal className="sig-note sig-note--eda" delay={80}>
-                <h3><EdaKey />The nerves</h3>
-                <p>
-                  Two dry gold electrodes read skin conductance straight off the inner
-                  band, the sympathetic arousal signal clinical stress research relies on.
-                  This is the read most rings leave on the table.
+              <Reveal>
+                <p className="sense__lead">
+                  Two dry gold electrodes sit against your finger to read skin
+                  conductance, the sympathetic arousal signal clinical stress research
+                  relies on. Most rings leave it out.
+                </p>
+                <p className="sense__also">
+                  Between them, an optical sensor reads pulse and blood oxygen, as
+                  most rings do.
+                </p>
+                <p className="sense__also">
+                  The firmware that reads both is still being written.{' '}
+                  <a href="/science">How skin conductance works</a>
                 </p>
               </Reveal>
             </div>
+            <SensorFilm />
           </div>
         </section>
 

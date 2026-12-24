@@ -129,18 +129,26 @@ under 1080px. Every light section opens with a **centered** `.head`.
    **The title trace** (`.does__trace`): one white skin-conductance line
    across the page at the title's height, masked out behind the words, with
    a small response left of the title and the big one right of it. It is the
-   same rise/decay model as the readout, placed by hand (`titleTrace()`), with
+   a skin-conductance rise and decay, placed by hand (`titleTrace()`), with
    a second placement for phones where the title fills half the width. It
    draws once by a **clip-path wipe**, not a dash animation: the stroke is
    `vector-effect: non-scaling-stroke`, which measures dashes on screen while
    `pathLength` measures them in the stretched viewBox, so a dash draw quit at
    ~69% at 1440px. Its `Reveal` waits until it is a third of the way up the
    screen (`margin` prop) so the draw happens while you look at it.
-3. **`#signals`.** The EDA readout: both traces on a white card inside a grey
-   stage, drawn like an app screen (grey PPG + heavy ink EDA, generated from a
-   seeded RNG so they never repeat). Caption under it says it is modeled, not
-   recorded. Then the two notes, each keyed by a swatch of its own trace.
-   White ground, left-aligned head.
+3. **`#signals`.** Words left, Ryan's ring right, no card and no chart. The
+   film (`public/nerva-rise.mp4`) rises from behind the section's bottom
+   edge, turns once and stops with both gold electrodes and the optical
+   sensor facing out. Stacks at 760 and below, ring last. It replaced a
+   fake readout (two generated traces, 72 bpm, 4.6 µS, a card in a card)
+   that Ryan called "vibecoded and wonky" on 24 Dec 2026: don't bring back
+   charts of made-up data. The line "The firmware that reads both is still
+   being written" is the page's disclosure; remove it only when it is untrue.
+   To re-cut the film: `nerva_air_levitate_ceramic_alpha.webm` (decode with
+   `-c:v libvpx-vp9` to keep its alpha) flattened on white, cropped
+   690x722+170+208, scaled to 1036x1084, luma lifted 1.4% so the ground
+   decodes as pure white. Not `nerva_air_levitate_white.mp4`: its edges are
+   rough and one electrode goes black.
 4. ~~`#stress`~~ **removed** at Ryan's ask ("we already said what we
    needed to say"). The comparison it drew lives on in the FAQ answer
    "How is it different from other smart rings?".
@@ -167,8 +175,7 @@ under 1080px. Every light section opens with a **centered** `.head`.
    signup (`fields[finish]`).
    Inside, Finishes and the signup bands (`.cta__grid`: here, /waitlist
    and /subscribed) keep their two columns down to 761px (Finishes
-   splits 1:1 there) and stack at 760 and below. The Signals notes stay
-   side by side until the 620px phone breakpoint. Stacking them at 1080
+   splits 1:1 there) and stack at 760 and below. Signals does the same. Stacking them at 1080
    (6 Nov 2026 fix) left half of each band empty on an iPad.
 8. **`#faq`.** "Questions": native `details`/`summary` accordion, heading
    and contact email left, questions right. Every answer must be backed by
@@ -215,8 +222,8 @@ then the black signup band asking for beta testers. Share card is
 `public/og-prototype.jpg` (JPEG, 1200x630, cropped from the bench photo).
 The facts on it are only what Ryan said: the bench prototype works, next is
 Bluetooth testing on a VNA at UVM's lab, beta testers after that. It does
-**not** claim the ring reads live data; the main readout's "not a recording"
-caption and the build ledger were left as they were.
+**not** claim the ring reads live data; the "still being written" line in Signals
+and the build ledger say the same.
 **Photos carry EXIF, and Ryan's iPhone shots carry GPS.** Strip it on the
 way in (`convert in.jpg -auto-orient -strip ... out.webp`) and never commit
 the original JPEGs.
@@ -236,8 +243,7 @@ Every section is one flat ground and they meet at **hard edges**, no fades:
 
 A primary button is black on a light ground and white on a black one. The
 nav button is an outline until hovered, so a screen never shows two filled
-buttons for the same thing. On the readout, skin conductance is the heavy
-ink trace and pulse is thin grey (`--trace-2`).
+buttons for the same thing.
 
 Dark sections re-point the tokens (`--paper`, `--ink`, `--line`,
 `--accent`...) on the section class. To change a ground, change the scope at
@@ -414,11 +420,8 @@ a re-encode waiting to happen.
   the SNS / PNS abbreviations and the /science axis are in Hanken now;
   part numbers moved on 8 Nov). Don't bring a mono back. An earlier pass tried square corners and a journal
   serif (Newsreader); Ryan read that as B2B. Do not bring either back.
-- **No stock icons.** The signal notes carry a swatch of their own trace as
-  a legend key. (The feature cards used to carry a short coloured rule over
+- **No stock icons.** (The feature cards used to carry a short coloured rule over
   each heading; Ryan had it taken off on 3 Nov 2026. Don't bring it back.)
-- The readout carries a caption saying it is modeled, not recorded. Remove it
-  only when it is a real capture off the ring.
 - Ryan changed `·` to ` - ` in the footer and part-number strings himself.
   Those are his, leave them.
 
