@@ -141,7 +141,8 @@ export default function Legal() {
               honest state of it.
             </p>
             <p>
-              Every ring image on the main page is a render of the CAD model, not a
+              Every ring image on the main page, the one worn on a hand included, is a
+              render of the CAD model, not a
               photograph of a finished unit, except the one labelled as a photograph
               of the bench prototype. That photograph, and the ones on the{' '}
               <a href="/prototype">prototype page</a> and the{' '}

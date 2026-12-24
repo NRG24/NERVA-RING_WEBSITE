@@ -8,9 +8,8 @@ import ringPink from './assets/ring-pink.webp'
 import ringCeramicBlack from './assets/ring-ceramic-black.webp'
 import ringMacro from './assets/ring-macro.webp'
 import doesToday from './assets/does-today.webp'
-import doesRing from './assets/does-ring.webp'
-import blueprint from './assets/blueprint.webp'
 import benchPhoto from './assets/proto-bench.webp'
+import { Mark } from './Mark.tsx'
 
 /* ---------- scroll reveal ---------- */
 function Reveal({ children, className = '', delay = 0, margin = '0px 0px -6% 0px' }: {
@@ -238,65 +237,67 @@ function SignalInstrument() {
 }
 
 /* ---------- HERO ----------
-   Laid out after makoma.io's landing (Ryan's reference, 13 Nov 2026): the
-   film fills the first screen, the headline sits at the top and the three
-   ways on sit at the foot, so the ring has the middle to itself.
+   The layout is the one Ryan chose from makoma.io (13 Nov 2026): the film
+   fills the first screen, the headline sits at the top and the three ways
+   on sit at the foot, so the ring has the middle to itself.
 
-   The film is `04_NERVA_combined_edit`, re-encoded without sound in two
-   cuts: the 16:9 original for wide screens, and its centre 3:4 for
-   upright ones, where `cover` would otherwise throw away three quarters
-   of every frame after downloading it. Both loop, and the last second is
-   cross-faded into the first inside the file, so the seam never shows.
-   The poster is the loop's first frame, so the hand-off from poster to
-   film is invisible too. To re-cut it, see "Hero film" in NEXT-SESSION.md.
+   The film is his `NERVA_e06_poster`: the set rises, the ring drops onto
+   its podium and turns to face you. It plays once and holds on that last
+   frame, because the end of it is the picture. Two cuts, wide and tall,
+   both with the wall extended upward so there is plain colour behind the
+   headline. The poster is frame 0, so the hand-off to the film is
+   invisible. To re-cut it, see "Hero film" in NEXT-SESSION.md.
 
-   The still is the lit ring near the end of the film. It stands in for
-   anyone who never sees the film: reduced motion (decided before first
-   paint, so the film is never fetched), a refused autoplay (iOS Low Power
-   Mode is the usual one), or a failed load. */
+   The still is the last frame. It stands in for anyone who never sees the
+   film: reduced motion (decided before first paint, so the film is never
+   fetched), a refused autoplay (iOS Low Power Mode is the usual one), or
+   a failed load. */
 const HERO_CUT = window.matchMedia('(orientation: portrait)').matches ? 'tall' : 'wide'
-const HERO_FILM = `/nerva-film-${HERO_CUT}.mp4`
-const HERO_POSTER = `/nerva-film-${HERO_CUT}-poster.webp`
-const HERO_STILL = `/nerva-film-${HERO_CUT}-still.webp`
+const HERO_FILM = `/nerva-set-${HERO_CUT}.mp4`
+const HERO_POSTER = `/nerva-set-${HERO_CUT}-poster.webp`
+const HERO_STILL = `/nerva-set-${HERO_CUT}-still.webp`
+
+/* A film that plays through once and holds its last frame. It starts when
+   it comes on screen, pauses if you leave part way, and never restarts:
+   calling play() on an ended video would run it again from the top.
+   `failed` turns true when the browser refuses to play or load it. */
+function usePlayOnce(threshold: number) {
+  const ref = useRef<HTMLVideoElement | null>(null)
+  const [wanted] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const [failed, setFailed] = useState(false)
+  const show = wanted && !failed
+  useEffect(() => {
+    const film = ref.current
+    if (!film || !show) return
+    const io = new IntersectionObserver(([e]) => {
+      if (film.ended) return
+      if (e.isIntersecting) {
+        film.play().catch((err: DOMException) => {
+          /* a pause() that lands mid-start aborts play(); that is not a refusal */
+          if (err.name !== 'AbortError') setFailed(true)
+        })
+      } else film.pause()
+    }, { threshold })
+    io.observe(film)
+    return () => io.disconnect()
+  }, [show, threshold])
+  return { ref, show, fail: () => setFailed(true) }
+}
 
 function Hero() {
-  const [playFilm] = useState(
-    () => !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-  )
-  const [filmFailed, setFilmFailed] = useState(false)
-  const filmRef = useRef<HTMLVideoElement | null>(null)
-  const heroRef = useRef<HTMLElement | null>(null)
-  const showFilm = playFilm && !filmFailed
-
-  /* Plays while the hero is on screen and pauses when it is not: an 18 s
-     loop has no reason to keep decoding behind the rest of the page. The
-     first play() is also where a refused autoplay shows up. */
-  useEffect(() => {
-    const el = heroRef.current
-    if (!el || !showFilm) return
-    const io = new IntersectionObserver(([e]) => {
-      const film = filmRef.current
-      if (!film) return
-      if (e.isIntersecting) film.play().catch(() => setFilmFailed(true))
-      else film.pause()
-    })
-    io.observe(el)
-    return () => io.disconnect()
-  }, [showFilm])
+  const film = usePlayOnce(0.1)
 
   return (
-    <section ref={heroRef} className="hero" aria-labelledby="hero-title">
+    <section className="hero" aria-labelledby="hero-title">
       {/* decoration: the headline says what the film shows */}
-      {showFilm ? (
+      {film.show ? (
         <video
-          ref={filmRef}
+          ref={film.ref}
           className="hero__film"
           src={HERO_FILM}
           poster={HERO_POSTER}
-          onError={() => setFilmFailed(true)}
-          autoPlay
+          onError={film.fail}
           muted
-          loop
           playsInline
           preload="auto"
           aria-hidden="true"
@@ -306,7 +307,6 @@ function Hero() {
       ) : (
         <img className="hero__film" src={HERO_STILL} alt="" />
       )}
-      <div className="hero__scrim" aria-hidden="true" />
 
       <div className="hero__inner">
         <h1 className="hero__title" id="hero-title">
@@ -321,9 +321,34 @@ function Hero() {
             <a className="btn hero__alt" href="/prototype">See the prototype</a>
           </div>
         </div>
-        <span className="hero__cue" aria-hidden="true" />
       </div>
     </section>
+  )
+}
+
+/* ---------- closing film ----------
+   Ryan's `NERVA_outro`, cropped square: the black ring turns, the sun
+   comes up behind it, and it becomes the mark. The page ends on it, beside
+   the signup form. Its black is #000, the same as the band's, so it has no
+   edges. It stops before the original fades out. */
+function MarkFilm() {
+  const film = usePlayOnce(0.5)
+  const alt = 'The NERVA Ring in black, face on, in front of an orange sun.'
+  if (!film.show) return <img className="markfilm" src="/nerva-mark-still.webp" width={900} height={900} loading="lazy" alt={alt} />
+  return (
+    <video
+      ref={film.ref}
+      className="markfilm"
+      src="/nerva-mark.mp4"
+      poster="/nerva-mark-poster.webp"
+      width={900}
+      height={900}
+      onError={film.fail}
+      muted
+      playsInline
+      preload="none"
+      aria-label="The NERVA Ring turns in the dark, an orange sun rises behind it, and the two become the NERVA mark."
+    />
   )
 }
 
@@ -604,9 +629,10 @@ function FilmScroll({ labeled }: { labeled: boolean }) {
 /* Each feature is a card with its own picture, the way Oura, Ultrahuman
    and RingConn lay theirs out. The Today screen is Ryan's night-theme
    mockup (3 Nov 2026), framed exactly like the breathing film (phone 566
-   wide at +90+42 on the same dark backdrop) so the two phones match; the ring is cut from his app-and-ring render (ring-app.webp, in
-   git history); the breathing card is Ryan's animated mockup, set on the
-   same dark backdrop and cut to a small looping film. */
+   wide at +90+42 on the same dark backdrop) so the two phones match; the
+   breathing card is Ryan's animated mockup, set on the same dark backdrop
+   and cut to a small looping film; the hand is his `NERVA_m04_orange`,
+   run forward then back so it loops without a jump. */
 const DOES = [
   {
     k: 'Gas pedal and brake',
@@ -628,8 +654,9 @@ const DOES = [
   {
     k: 'Steps, calories burned, heart rate',
     channel: 'pulse',
-    img: doesRing, w: 857, h: 1071,
-    alt: 'The NERVA Ring in polished silver, its clear inner band showing the flex PCB and the optical sensor.',
+    img: '/nerva-hand-poster.webp', w: 900, h: 900,
+    video: '/nerva-hand.mp4',
+    alt: 'A render of a hand wearing the NERVA Ring on its index finger, against an orange wall.',
     body: <>All of the things you would expect in a premium wearable.</>,
   },
 ] as const
@@ -703,7 +730,7 @@ const TALLY = {
 /* A card's looping film. Fetched and played only while the card is on
    screen, paused off it, and never loaded under reduced motion, where the
    first frame stands in as a still. */
-function CardFilm({ src, poster, label }: { src: string; poster: string; label: string }) {
+function CardFilm({ src, poster, w, h, label }: { src: string; poster: string; w: number; h: number; label: string }) {
   const ref = useRef<HTMLVideoElement | null>(null)
   const [still] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   useEffect(() => {
@@ -718,7 +745,7 @@ function CardFilm({ src, poster, label }: { src: string; poster: string; label: 
     io.observe(v)
     return () => io.disconnect()
   }, [src])
-  if (still) return <img src={poster} width={746} height={932} loading="lazy" alt={label} />
+  if (still) return <img src={poster} width={w} height={h} loading="lazy" alt={label} />
   return <video ref={ref} poster={poster} muted loop playsInline preload="none" aria-label={label} />
 }
 
@@ -801,15 +828,16 @@ function App() {
     return () => { heroIo.disconnect(); endIo.disconnect() }
   }, [])
 
-  /* Over the hero film the nav is only the wordmark, in white; it becomes
-     the full bar once the film has scrolled out from under it. */
+  /* Over the hero film the nav is only the wordmark, in white. It becomes
+     the full bar as the headline reaches it, before anything can slide
+     underneath a see-through bar and tangle with the wordmark. */
   const [overHero, setOverHero] = useState(true)
   useEffect(() => {
-    const hero = document.querySelector<HTMLElement>('.hero')
+    const title = document.querySelector<HTMLElement>('.hero__title')
     const header = headerRef.current
-    if (!hero || !header) return
+    if (!title || !header) return
     const sync = () => {
-      const over = hero.getBoundingClientRect().bottom > header.offsetHeight
+      const over = title.getBoundingClientRect().top > header.offsetHeight
       setOverHero(over)
       if (over) setMenuOpen(false)
     }
@@ -829,7 +857,7 @@ function App() {
       <header className={`nav ${overHero ? 'nav--over' : ''}`} ref={headerRef}>
         <div className="nav__inner">
           <a className="brand" href="#top" aria-label="NERVA Ring Prototype, top of page">
-            <img className="brand__mark" src="/favicon.png" alt="" width={22} height={22} />
+            <Mark />
             NERVA Ring{' '}
             <span className="brand__tag">Prototype</span>
           </a>
@@ -873,14 +901,12 @@ function App() {
         <Hero />
 
         {/* ---------------- WHAT IT DOES ----------------
-            Carries on in the hero's black rather than opening a new white
-            section, so it reads as what happens after the ring lands, not as
-            a separate card: a centered head, the ring and the app it talks
-            to coming out of the dark, then the three things it does. */}
+            Black, cut hard against the hero film: a centered head with
+            one stress response running behind it, then the three things it
+            does as picture cards. */}
         <section className="section does" id="does">
           {/* a stress response drawn across the page at the title's height,
-              picking up the green of the hero's pulsing sensor light and
-              leading on to the full readout further down */}
+              in plain white */}
           {/* held until it is a third of the way up the screen, so the pen
               runs while you are looking at it, not while it is still at the
               bottom edge */}
@@ -901,9 +927,6 @@ function App() {
             </Reveal>
           </div>
 
-          {/* wider than the text column and in no card: the render's black
-              top is the hero's black, so the phones and the ring come up out
-              of the same dark the ring landed in */}
           <div className="wrap">
             {/* a swipeable row on a phone, three across on a desktop */}
             <ul className="cards" aria-label="What it does" tabIndex={cardsSwipe ? 0 : undefined}>
@@ -912,7 +935,7 @@ function App() {
                   <Reveal className="card__in" delay={i * 80}>
                     <figure className="card__img">
                       {'video' in d
-                        ? <CardFilm src={d.video} poster={d.img} label={d.alt} />
+                        ? <CardFilm src={d.video} poster={d.img} w={d.w} h={d.h} label={d.alt} />
                         : <img src={d.img} width={d.w} height={d.h} loading="lazy" alt={d.alt} />}
                     </figure>
                     <div className="card__txt">
@@ -927,9 +950,9 @@ function App() {
         </section>
 
         {/* ---------------- TWO SIGNALS ---------------- */}
-        <section className="section section--tint" id="signals">
+        <section className="section" id="signals">
           <div className="wrap">
-            <Reveal className="head">
+            <Reveal className="head head--left">
               <h2 className="display">
                 Your electrodermal activity is a hidden window into your nervous system.
               </h2>
@@ -1054,7 +1077,7 @@ function App() {
             Laid out the way a product page sells the object: the render
             big on the left, and on the right the name, the swatches, the
             chosen finish, where the build is, and the one thing to do. */}
-        <section className="section section--tint" id="finish">
+        <section className="section finish" id="finish">
           <div className="wrap config">
             <Reveal>
               <figure className="stage config__stage">
@@ -1177,15 +1200,7 @@ function App() {
               </p>
             </Reveal>
 
-            <Reveal className="cta__sheet" delay={90}>
-              <img
-                src={blueprint}
-                width={2600}
-                height={1838}
-                loading="lazy"
-                alt="Engineering drawing of the NERVA Ring housing and internal flex PCB, shown from three isometric views plus a face-on section, with title block."
-              />
-            </Reveal>
+            <MarkFilm />
           </div>
         </section>
       </main>
@@ -1230,8 +1245,8 @@ function App() {
                 NERVA Ring is a wellness product, not a medical device. It is not
                 intended to diagnose, treat, cure, or prevent any disease, and nothing
                 on this site is for sale. Every ring image on this page is a render
-                of the CAD model except the one labelled as a photograph of the bench
-                prototype; the prototype page has more of those. The app screens are
+                of the CAD model, the one on a hand included, except the one labelled
+                as a photograph of the bench prototype; the prototype page has more of those. The app screens are
                 a design demo, not live data.{' '}
                 <a href="/privacy">Privacy and disclaimers</a>.
               </p>

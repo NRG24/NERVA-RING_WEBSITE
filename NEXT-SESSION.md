@@ -1,6 +1,6 @@
 # NERVA Website: Session Handoff
 
-_Last updated: 2026-11-13. Read this, then `CLAUDEwebdesign copy.md` (design law)
+_Last updated: 2026-12-24. Read this, then `CLAUDEwebdesign copy.md` (design law)
 and `nerva-ring-overview.md` (product facts)._
 
 ## What this is
@@ -23,7 +23,7 @@ the sole builder. Contact is **nervaring@gmail.com**.
     the Instagram bio, as `/waitlist?utm_source=instagram`)
   - `subscribed.html` → `src/subscribed-main.tsx` → `src/Subscribed.tsx`
     (where Kit sends people after signup, served at **`/subscribed`**)
-  - **Added 16 Oct 2026** (almond palette, shared `Chrome.tsx` header/footer/skip
+  - **Added 16 Oct 2026** (shared `Chrome.tsx` header/footer/skip
     link, styles in `pages.css`): `science.html` at **/science** (how EDA
     works, with a drawn skin-conductance response; textbook physiology only,
     hedged, cites Boucsein), `updates.html` at **/updates** (build log, entries
@@ -61,35 +61,35 @@ is what fixed it. Build toward those screenshots, not away from them.
 Sticky nav (What it does / Signals / Inside / Finishes) + hamburger
 under 1080px. Every light section opens with a **centered** `.head`.
 
-1. **Hero (rebuilt 13 Nov 2026 after makoma.io, Ryan's reference).** A
-   full-screen film behind everything, dark in every colour scheme: the
-   headline centred at the top (no eyebrow above it: Ryan removed it) ("nervous system." in cream
-   on its own line, upright: Ryan dropped the italic as AI-looking), then all the free height, then the buttons at
-   the foot: "Get launch updates" full width, and "See what's inside" /
-   "See the prototype" splitting a row. A thin scroll cue under them. No mono
-   text in the hero: Ryan removed the eyebrow and the "Rendered film" label. The lede is gone. Colours in `.hero`
-   are literals (the palette tokens are light-ground colours); `--film-ink`
-   is the almond ground.
-   **Nav over the film:** the hero slides up under the sticky nav, and
-   `App.tsx` keeps `.nav--over` on the header until the film has scrolled
-   out from under it: transparent, white wordmark only, links / button /
-   toggle `visibility: hidden`. Rules at the end of `index.css`.
-   **Hero film:** Ryan's `04_NERVA_combined_edit_1920x1080.mp4` (18.75s,
-   31MB, not in the repo), cut twice into `public/`: `nerva-film-wide.mp4`
-   (1600x900, 4.7MB) and `nerva-film-tall.mp4` (centre 3:4, 720x960, 2.3MB,
-   used when the viewport is portrait). No sound, crf 27, faststart. Both
-   loop, with the last second cross-faded into the first inside the file:
-   `split`, `trim=1:18.75` as A, `trim=0:1` as B, then
-   `xfade=fade:duration=1:offset=16.75`. `-poster.webp` is the loop's first
-   frame; `-still.webp` (16s in, the lit ring) shows under reduced motion
-   (film never fetched), refused autoplay or a load error. The film pauses
-   off screen. The scrim (`.hero__scrim`) is what keeps the type legible
-   over the film's pale glow: re-check it if the film changes.
-   The old levitate films, the sage disc, the pulse rings and the LED glow
-   are gone from the code; the `nerva-levitate*` files are still in
-   `public/` but nothing references them. The hero notes further down
-   (light-scheme hero, disc, ripples, ceramic render) are **superseded**.
-2. **`#does`.** Charcoal (`--sheet: #1c1c1f`) with **no hard edge on either
+1. **Hero (new film 24 Dec 2026).** Ryan's orange podium film fills the
+   screen: headline centred at the top, the ring landing on its podium in
+   the middle, buttons at the foot ("Get launch updates" full width, then
+   "See what's inside" / "See the prototype"). No eyebrow, no mono text, no
+   scrim, no scroll cue. The secondary buttons are filled white because
+   the podium edge ran through their text when they were outlines.
+   **Nav over the film:** the hero slides up under the sticky nav.
+   `App.tsx` keeps `.nav--over` on the header (transparent, white wordmark,
+   links / button / toggle `visibility: hidden`) until the headline reaches
+   it, then the nav turns solid black.
+   **Hero film:** cut twice from Ryan's `NERVA_e06_poster.mp4` (1920x1080,
+   not in the repo): `nerva-set-wide.mp4` (150px of backdrop added each
+   side, 520px added above) and `nerva-set-tall.mp4` (crop x 590 to 1350,
+   566px added above; used when the viewport is portrait). The added
+   backdrop is the film's own edge pixels, smoothed and lightly noised, so
+   the headline has clear wall to sit on. crf 20, no sound, faststart.
+   `-poster.webp` is frame 0, `-still.webp` the last frame.
+   It **plays once** and holds its last frame (`usePlayOnce`: pauses off
+   screen, falls back to the still under reduced motion, refused autoplay
+   or a load error). `--drop` in `.hero` slides the film down so the ring
+   lands between the headline and the buttons; there is one value each for
+   landscape, portrait and landscape phones. Re-check all three if the film
+   or the headline size changes. The ring passes behind the headline for a
+   moment as it drops in; that is the film.
+2. **`#does`.** Black since 24 Dec 2026, hard-edged, and the third card is
+   now Ryan's film of the ring on a hand (`public/nerva-hand.mp4`, from
+   `NERVA_m04_orange.mp4`, played forward then back so it loops). The
+   background notes that follow are history.
+   Was: charcoal (`--sheet: #1c1c1f`) with **no hard edge on either
    side**: the hero's black eases into it over `--fade-in`, and it eases into
    the light grey of `#signals` over `--fade-out`, in empty padding under the
    features so no text sits on mid-grey. Both fades are smoothstep-eased (four
@@ -126,7 +126,7 @@ under 1080px. Every light section opens with a **centered** `.head`.
    width with a spotlight driven by tabs; Ryan preferred cards. **Better
    picture to ask Ryan for:** a Body/steps screen or the ring on a hand for
    the third card.
-   **The title trace** (`.does__trace`): one green skin-conductance line
+   **The title trace** (`.does__trace`): one white skin-conductance line
    across the page at the title's height, masked out behind the words, with
    a small response left of the title and the big one right of it. It is the
    same rise/decay model as the readout, placed by hand (`titleTrace()`), with
@@ -137,13 +137,10 @@ under 1080px. Every light section opens with a **centered** `.head`.
    ~69% at 1440px. Its `Reveal` waits until it is a third of the way up the
    screen (`margin` prop) so the draw happens while you look at it.
 3. **`#signals`.** The EDA readout: both traces on a white card inside a grey
-   stage, drawn like an app screen (red PPG + green EDA, generated from a
+   stage, drawn like an app screen (grey PPG + heavy ink EDA, generated from a
    seeded RNG so they never repeat). Caption under it says it is modeled, not
    recorded. Then the two notes, each keyed by a swatch of its own trace.
-   Signals ends in a short eased fade to black (`--fade-black`, in extra
-   bottom padding) so it does not cut from pale blue into the film. Its
-   colour is `--signals-bg`; the almond override has to come after the
-   generic `[data-palette] #signals` rule (same specificity).
+   White ground, left-aligned head.
 4. ~~`#stress`~~ **removed** at Ryan's ask ("we already said what we
    needed to say"). The comparison it drew lives on in the FAQ answer
    "How is it different from other smart rings?".
@@ -177,8 +174,10 @@ under 1080px. Every light section opens with a **centered** `.head`.
    and contact email left, questions right. Every answer must be backed by
    `nerva-ring-overview.md` or the site's disclaimers; nothing about price,
    subscription or phone compatibility until those are decided.
-9. **`#follow`.** Kit email capture on the scheme's deep band (slate on
-   almond; the green ground is the `?palette=dark` design). Since 8 Nov 2026
+9. **`#follow`.** Kit email capture on black. Beside it, since 24 Dec
+   2026, plays `nerva-mark.mp4`: the first 7.1s of Ryan's `NERVA_outro.mp4`,
+   cropped square, the ring turning over an orange sun. It replaced the
+   blueprint drawing, which /subscribed and /buy still use. Since 8 Nov 2026
    it makes the same offer as /waitlist, in the same words: the Kickstarter
    in early 2027 and the three perks (`.perks`, shared, in index.css).
 10. Footer as an engineering **title block**. Cell spans must tile each row of
@@ -202,7 +201,7 @@ a pill with an arrow mark, linking to `/prototype`.
 Linked from the hero by a line under the two CTAs, **"New: See real
 prototyping progress."** (Ryan's exact words; he had the green dot before
 "New:" taken off),
-and from the footer index. `prototype.html` hardcodes `data-palette="almond"`.
+and from the footer index.
 Since 8 Nov 2026 it uses the shared `SiteHeader` / `SiteFooter`.
 Top to bottom: headline left with the dated lede beside it; the two photos
 (`src/assets/proto-bench.webp` large on the left, `proto-hand.webp` beside it)
@@ -212,7 +211,7 @@ drawn arrow between each (right in a row, down when stacked). Ryan had the
 green and gold status bars, the hairlines that replaced them and the green
 stroke over the caption taken off, so keep this page free of strips and rules
 there;
-then the slate signup band asking for beta testers. Share card is
+then the black signup band asking for beta testers. Share card is
 `public/og-prototype.jpg` (JPEG, 1200x630, cropped from the bench photo).
 The facts on it are only what Ryan said: the bench prototype works, next is
 Bluetooth testing on a VNA at UVM's lab, beta testers after that. It does
@@ -222,92 +221,40 @@ caption and the build ledger were left as they were.
 way in (`convert in.jpg -auto-orient -strip ... out.webp`) and never commit
 the original JPEGs.
 
-## Colour scheme: **almond is live as the default** (29 Sep 2026)
-`index.html` sets `data-palette="almond"` on `<html>`, so the first paint is
-already almond. `?palette=dark` shows the original black design;
-`?palette=linen|blackberry|petal` show the other trial schemes. When Ryan
-settles for good, the other three blocks and the dark-only rules can go.
+## The look: black, white, grey (24 Dec 2026)
+**No orange in the interface.** Ryan, the day the orange films went in:
+"Try not to overdo the orange accent. Limit orange to the renders but don't
+add it." So the orange lives inside his films and stills and nowhere else:
+no orange buttons, bands, traces, icons, focus rings or selection. A first
+pass had all of those; don't bring them back.
 
-The light-scheme hero is **laid out after a reference Ryan chose** (a Nerva
-mock with a sage circle behind the ring): the headline in the site's own
-Hanken Grotesk at 500 with "nervous system." at 750 on one line (Ryan tried
-and dropped a serif Newsreader headline and a kicker line above it), the
-lede, a dark pill and
-an underlined link. The ruled strip of four facts that sat under it
-(heart rate, skin conductance, blood oxygen, stress management) was
-**removed on 3 Nov 2026 at Ryan's ask**; `--strip` is now 0px, so the
-ring centres in the full hero height. Don't bring it back. Ryan then asked for more colour and picked **direction D, pulse rings**
-(3 Nov 2026): `.hero__ripples`, three rings behind the disc stepping from
-`--pal-bg2` toward `--pal-bg`, centred on the ring's rest point with the
-backdrop's geometry (`--cx`, `--cy`, `--rb` per breakpoint), masked out
-before the hero's bottom edge, breathing in one slow 10 s swell once the
-ring lands (paused off screen, still under reduced motion). They beat at
-72 bpm for an hour and Ryan found the hero too quick and stark, so the
-rings, LED glow, hover and disc rise were all softened the same day: keep
-hero motion slow and small. **Since 9 Nov 2026 the circles are blended**
-(Ryan: "make the green concentric circles more blended"): the disc and
-each ring hold their colour to `--s` of their radius, then fade to clear
-over four smoothstep stops, so each band runs into the next. A wider fade
-turned them into one glow and lost the rings; keep them reading as rings.
-If the
-film or the backdrop geometry changes, change `--cx`/`--cy`/`--rb` too. Behind the ring is a sage disc (soft-edged since 9 Nov 2026) (`.hero__backdrop`,
-`--pal-bg2`, 87% of the film frame) on its own layer, so it holds still while
-the ring hovers. On desktop the film frame and disc are **placed directly
-with left/top/width** (`--box`, the ring centre at 69% across and halfway
-down the hero; the strip is gone), not with translate/transform: the resting
-hover animates transform on the stage. At 1080px and below the ring and disc
-take a square of their own at the top and the words start below it. The dark
-design hides the strip and keeps its own headline. The earlier translate /
-scale placement notes below are superseded.
+Every section is one flat ground and they meet at **hard edges**, no fades:
+- **Black** `#000`: nav, What it does, the exploded film, Inside, signup,
+  launch bar, footer.
+- **White**: Signals, Progress, Questions and the reading pages.
+- **Light grey** `#ededed`: Finishes.
 
-Almond **swaps two section colours**: What it does is the sage-green
-(`--sheet: #cdc6a5`, Dry Sage) and Signals is the blue from the linen scheme
-(a pastel blue warmed toward the sage so it does not contrast with it,
-`--almond-blue: #dce1de`, after two paler steps from Pale Sky), with the readout's backing panel lighter still. What
-it does fades in from the almond hero and out into the blue (`--does-end`).
-The page reads almond, green, blue. Tried before: the blackberry rose, then
-blue What it does over sage Signals.
+A primary button is black on a light ground and white on a black one. The
+nav button is an outline until hovered, so a screen never shows two filled
+buttons for the same thing. On the readout, skin conductance is the heavy
+ink trace and pulse is thin grey (`--trace-2`).
 
-## Colour schemes on trial (`?palette=`)
-Ryan picked four five-colour schemes. Each is switchable on the live page
-with a URL parameter, and with none the page is the dark design:
-`?palette=almond` (almond cream, sage, slate), `?palette=linen` (soft linen,
-pale sky, olive), `?palette=blackberry` (bone, almond silk, blackberry) and
-`?palette=petal` (powder petal, blush, dusty olive). `src/palette.ts` sets
-`data-palette` on `<html>` before first render; the end of `index.css` maps
-each scheme onto the page's own tokens (`--paper`, `--ink`, `--accent`...),
-so everything that reads them follows. Roles: light ground, a tint for
-alternating sections, an accent (the title trace), and a deep band for
-Inside, the signup, the launch bar and every primary button. Almond and petal
-had no colour dark enough to carry white text, so their band is their
-darkest colour taken darker (4.5:1 checked). The sensing channels keep
-green / red / gold; the exploded-view film stays black.
+Dark sections re-point the tokens (`--paper`, `--ink`, `--line`,
+`--accent`...) on the section class. To change a ground, change the scope at
+the top of `index.css`, not the parts inside it.
 
-**Ryan's favourite so far is almond.** The light schemes play the **ceramic
-render with a transparent background**, so the ring sits straight on the
-palette colour with no blending: `nerva-levitate-ceramic.webm` (VP9 with
-alpha, 1.07MB, re-encoded from Ryan's `nerva_air_levitate_ceramic_alpha.webm`
-at the repo root) for Chrome, Edge and Firefox, and
-`nerva-levitate-ceramic.webp` (animated WebP with alpha, 810px, plays once,
-1.5MB) for Safari and every iPhone/iPad browser, because **WebKit plays VP9
-WebM but drops its alpha and paints a black square**. `WEBKIT_ONLY` in
-`App.tsx` picks the path by user agent; the WebP has no ended event, so
-the resting state starts 4.1s after it loads. Both end on
-`nerva-levitate-ceramic-still.webp` (transparent last frame), which is also
-the reduced-motion image. The ring lands in the middle half of its frame
-(x 20-75%). Ryan asked for it bigger and further left, so on wide screens
-the stage is `translate: 14% 1%; scale: 1.08` (Ryan moved it lower and
-right twice, from 5% -10%): it sits level with the headline, and its lower
-left curve above "system." (checked at 1280, 1366, 1440, 1536 and 1920);
-between 1081 and 1250px it stays at 12% / 0.9, where it would hit the
-headline. That offset is set with
-the individual `translate` / `scale` properties, **not `transform`**: the
-resting hover animates `transform` and replaced it on landing, so the ring
-jumped 240px left. The LED glow sits at
-42% / 36.2% at width 24% (measured off a close-up of the LED; a colour
-threshold over the whole frame caught reflections and put it 3% right). The white-ground film tried first is gone. **To pick one**: set
-`data-palette="<name>"` on `<html>` in `index.html` (or make it the default in
-`palette.ts`) and delete the other three blocks.
+**The mark** is `src/Mark.tsx`, an inline SVG traced from Ryan's logo (ring
+with one wave through it) that takes `currentColor`. The favicons and touch
+icon are the same mark: white on a black tile, and the svg follows the
+browser's light or dark tab strip.
+
+**Almond and the other trial schemes are gone** (`?palette=`,
+`src/palette.ts`, every `data-palette` rule). They were live until this
+change and sit in the commit before it. Notes below that mention palettes,
+almond, slate, fades or the disc hero describe that earlier design.
+
+Not referenced any more but still in the repo: `public/nerva-film-*`,
+`public/nerva-levitate*`, `src/assets/does-ring.webp`.
 
 ## Layout and keyboard rules added 6 Nov 2026
 - **Landscape phones** (`max-width: 1080px and orientation: landscape and
@@ -405,6 +352,7 @@ live, deploy that build. (Tags could not be pushed from the cloud session;
 | `0a480d9` | Design cleanup + every image as WebP (PR #14) |
 | `d5e9bb8` | Newsreader headline experiment. Never went live; Ryan read it as B2B |
 | `3b9cdbd` | Product-page rebuild after the Ultrahuman references, old hero film |
+| `97f765a` | The almond site, live 13 Nov to 24 Dec 2026. Also kept as the branch `archive/almond-live-until-2026-12-24`: leave that branch alone |
 
 The old hero files (`ring_void_16x9_0001-0400.mp4`,
 `ring_03_black_glass_web.webp`) left `public/` with the new hero; they live on
@@ -576,8 +524,7 @@ sign-in steps are in `launch/PLAN.md`.
   `/usr/bin/ffmpeg`.
 - If ffmpeg is ever missing, `npm i ffmpeg-static` pulls a full static build
   with libx264 and works fine through the proxy.
-- The bundled Playwright Chromium has **no H.264**, so video never decodes in
-  a headless check. You can verify which code path runs and what gets fetched,
-  but the scrub itself needs a real browser.
+- The bundled Playwright Chromium **does decode H.264** as of 24 Dec 2026
+  (it did not before), so films can be checked in a headless run.
 - `vite preview` answers a zero-length Range with a 206 carrying the whole
   body, which is a dev-server quirk and not what Cloudflare does.

@@ -18,6 +18,7 @@ import handPhoto from './assets/proto-hand.webp'
 import { Signup } from './Signup.tsx'
 import { SkipLink } from './Chrome.tsx'
 import { SHOW_COUNT_FROM } from './siteLinks.ts'
+import { Mark } from './Mark.tsx'
 
 /* how many are on the list, once that's worth saying */
 function useListSize() {
@@ -45,7 +46,7 @@ export default function Waitlist() {
       <header className="nav">
         <div className="nav__inner">
           <a className="brand" href="/" aria-label="NERVA Ring home">
-            <img className="brand__mark" src="/favicon.png" alt="" width={22} height={22} />
+            <Mark />
             NERVA Ring
           </a>
           <a className="btn btn--ghost" href="/">See the build</a>
@@ -100,7 +101,7 @@ export default function Waitlist() {
       <footer className="shopfoot">
         <div className="wrap shopfoot__inner">
           <a className="brand" href="/">
-            <img className="brand__mark" src="/favicon.png" alt="" width={22} height={22} />
+            <Mark />
             NERVA Ring
           </a>
           <p>© 2026 NERVA Ring - built by Ryan Schreiber</p>

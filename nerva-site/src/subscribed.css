@@ -10,7 +10,7 @@
 .subd__actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 30px 0 0; }
 
 /* the ghost button, redrawn for the dark ground */
-.subd__ig { background: transparent; color: #fff; border-color: rgba(214, 245, 226, 0.4); }
+.subd__ig { background: transparent; color: #fff; border-color: rgba(255, 255, 255, 0.4); }
 @media (hover: hover) { .subd__ig:hover { border-color: #fff; } }
 
 @media (max-width: 760px) {
@@ -23,8 +23,4 @@
 .subd__p { margin: 8px 0 0; max-width: 46ch; font-size: 1rem; line-height: 1.5; color: rgba(255, 255, 255, 0.72); }
 .subd__share { margin: 18px 0 0; }
 .subd__share input { font-size: 14px; }
-.subd__status { min-height: 1.2em; margin: 8px 0 0; font-size: 13px; color: rgba(214, 245, 226, 0.72); }
-
-/* on the almond scheme the band is slate, not green: drop the green tint */
-[data-palette] .subd__ig { border-color: rgba(255, 255, 255, 0.4); }
-[data-palette] .subd__status { color: rgba(255, 255, 255, 0.74); }
+.subd__status { min-height: 1.2em; margin: 8px 0 0; font-size: 13px; color: rgba(255, 255, 255, 0.74); }

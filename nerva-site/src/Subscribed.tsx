@@ -15,6 +15,7 @@ import { useEffect, useState } from 'react'
 import blueprint from './assets/blueprint.webp'
 import { SkipLink } from './Chrome.tsx'
 import { KICKSTARTER_URL } from './siteLinks.ts'
+import { Mark } from './Mark.tsx'
 
 const INSTAGRAM = 'https://www.instagram.com/nerva_ring/'
 
@@ -81,7 +82,7 @@ export default function Subscribed() {
       <header className="nav">
         <div className="nav__inner">
           <a className="brand" href="/" aria-label="NERVA Ring home">
-            <img className="brand__mark" src="/favicon.png" alt="" width={22} height={22} />
+            <Mark />
             NERVA Ring
           </a>
           <a className="btn btn--ghost" href="/">Back to the build</a>
@@ -140,7 +141,7 @@ export default function Subscribed() {
       <footer className="shopfoot">
         <div className="wrap shopfoot__inner">
           <a className="brand" href="/">
-            <img className="brand__mark" src="/favicon.png" alt="" width={22} height={22} />
+            <Mark />
             NERVA Ring
           </a>
           <p>© 2026 NERVA Ring - built by Ryan Schreiber</p>

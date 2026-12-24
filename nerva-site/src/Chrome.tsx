@@ -8,6 +8,7 @@
 
 import { CONTACT_EMAIL } from './Signup.tsx'
 import { SITE_LINKS } from './siteLinks.ts'
+import { Mark } from './Mark.tsx'
 
 export function SkipLink({ to = '#main' }: { to?: string }) {
   return <a className="skip" href={to}>Skip to content</a>
@@ -18,7 +19,7 @@ export function SiteHeader({ current }: { current?: string }) {
     <header className="nav">
       <div className="nav__inner">
         <a className="brand" href="/" aria-label="NERVA Ring home">
-          <img className="brand__mark" src="/favicon.png" alt="" width={22} height={22} />
+          <Mark />
           NERVA Ring
         </a>
         <nav className="subnav" aria-label="Primary">
@@ -42,7 +43,7 @@ export function SiteFooter({ current }: { current?: string }) {
     <footer className="shopfoot shopfoot--site">
       <div className="wrap shopfoot__inner">
         <a className="brand" href="/">
-          <img className="brand__mark" src="/favicon.png" alt="" width={22} height={22} />
+          <Mark />
           NERVA Ring
         </a>
         <nav className="shopfoot__nav" aria-label="Footer">

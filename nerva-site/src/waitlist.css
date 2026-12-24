@@ -15,7 +15,7 @@
 }
 .wait__photo figcaption {
   margin: 12px 0 0; text-align: center;
-  font-size: 13px; color: rgba(214, 245, 226, 0.72);
+  font-size: 13px; color: rgba(255, 255, 255, 0.74);
 }
 
 /* a tablet keeps the photo beside the form, as on a desktop (index.css
@@ -29,6 +29,3 @@
    lives in index.css */
 
 .wait__count { margin: 14px 0 0; font-size: 14.5px; color: #fff; }
-
-/* on the almond scheme the band is slate, not green: drop the green tint */
-[data-palette] .wait__photo figcaption { color: rgba(255, 255, 255, 0.74); }

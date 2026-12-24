@@ -1,18 +1,15 @@
 /* ============================================================
    NERVA Ring · product page
 
-   Built to the references in /Reference website: a consumer product
-   page, not a spec sheet. White ground, light grey stages with big
-   round corners that hold the renders, centered section heads, one
-   confident sans, pill buttons, and a launch bar pinned to the bottom
-   the way a store pins its buy bar. The render does the selling; copy
-   stays short.
+   Black, white and a light grey, meeting on hard edges; no section
+   fades into the next. The renders and films do the selling; copy stays
+   short.
 
-   Color still comes from the hardware. The ring emits 530 nm green
-   and 660 nm red and reads skin through gold-plated electrodes, so
-   green / red / gold are the only chromatic families, and each keeps
-   one meaning: green = the ring and its sensing, red = the pulse
-   channel, gold = the electrode channel.
+   No accent colour. The orange on this site lives inside Ryan's renders
+   and nowhere else (his call, 24 Dec 2026): no orange buttons, bands,
+   traces, icons or focus states. A primary button is black on a light
+   ground and white on a black one. Skin conductance is the heavy ink
+   trace, because it is the signal the ring exists for; pulse is grey.
 
    Type: Hanken Grotesk for everything, set semibold and tight for
    heads. No second face: the mono was taken off the site on 13 Nov
@@ -21,48 +18,61 @@
 
 :root {
   --paper:      #ffffff;   /* page ground */
-  --paper-2:    #f5f5f6;   /* section tint */
+  --paper-2:    #f3f3f3;   /* section tint */
   --paper-3:    #ffffff;   /* kept for the store and legal sheets */
-  --stage:      #ececee;   /* the grey the renders sit on */
-  --ink:        #0b0b0d;
-  --ink-2:      #56575c;
-  --ink-3:      #67686e;   /* clears 4.5:1 on white, the tint and the grey stage */
+  --stage:      #ededed;   /* the grey the renders sit on */
+  --ink:        #0b0b0b;
+  --ink-2:      #545454;
+  --ink-3:      #666666;   /* clears 4.5:1 on white, the tint and the grey stage */
   --void:       #000000;
-  --forest:     #06251a;   /* the signup ground */
-  --forest-2:   #0a2e20;
-  --line:       rgba(11, 11, 13, 0.1);
-  --line-2:     rgba(11, 11, 13, 0.16);
-  --line-dk:    rgba(255, 255, 255, 0.12);
+  --panel:      #161616;   /* a card on black */
+  --line:       rgba(0, 0, 0, 0.12);
+  --line-2:     rgba(0, 0, 0, 0.2);
 
-  /* ---- the three signal families ---- */
-  --sensor:     #30d158;   /* the green LED itself */
-  --green-ink:  #1a7a42;   /* same hue, dark enough to set type in */
-  --pulse:      #ff5c57;   /* the red LED, on dark grounds only */
-  --pulse-ink:  #c0322b;   /* same hue for ink on white */
-  --gold:       #d9a021;   /* the gold-plated GSR electrodes */
-  --gold-ink:   #8a5f12;
+  --trace-2:    #8c8c8c;   /* the quieter trace: pulse. 3.4:1 on white */
 
-  --accent:     #0b0b0d;   /* primary button on light grounds */
-  --accent-dk:  #2a2a2e;
+  --accent:     #0b0b0b;   /* primary button */
+  --accent-dk:  #333333;   /* the same, under a pointer */
+  --accent-ink: #ffffff;   /* the type on it */
 
   --studio:     #7c8085;   /* the gray the product renders were shot against */
 
   --radius-sm:  999px;     /* buttons and fields are pills */
   --radius-md:  18px;
   --radius-lg:  28px;      /* stages and panels */
-  --shadow-sm:  0 1px 3px rgba(10,10,12,0.05), 0 8px 22px rgba(10,10,12,0.07);
-  --shadow-md:  0 2px 6px rgba(10,10,12,0.05), 0 18px 48px rgba(10,10,12,0.09);
-  --shadow-lg:  0 4px 12px rgba(10,10,12,0.06), 0 40px 90px rgba(10,10,12,0.16);
 
   --font-sans: 'Hanken Grotesk Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-display: var(--font-sans);
 
-  --display-size: clamp(2.3rem, 1.4rem + 3.6vw, 4.1rem);
+  --display-size: clamp(2.5rem, 1.3rem + 4.4vw, 5rem);
+  --display-size-s: clamp(2.3rem, 1.4rem + 3vw, 4rem);
   --wrap: 1280px;
   --nav-h: 64px;
 
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* The black ground, and the grey one Finishes sits on. Each re-points the
+   tokens, so whatever is inside follows without a rule of its own. */
+.nav, .does, .film, .inside, .cta, .launchbar, .colophon, .shopfoot {
+  --paper:   #000000;
+  --paper-3: #000000;
+  --ink:     #ffffff;
+  --ink-2:   rgba(255, 255, 255, 0.74);
+  --ink-3:   rgba(255, 255, 255, 0.62);
+  --line:    rgba(255, 255, 255, 0.14);
+  --line-2:  rgba(255, 255, 255, 0.26);
+  --accent:  #ffffff;
+  --accent-dk: #d6d6d6;
+  --accent-ink: #000000;
+  background: #000;
+  color: var(--ink);
+}
+.finish {
+  --paper:   #ededed;
+  --ink-3:   #5c5c5c;
+  background: var(--paper);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -86,7 +96,7 @@ body {
 img { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
 
-::selection { background: var(--ink); color: #fff; }
+::selection { background: var(--ink); color: var(--paper); }
 
 .sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -123,8 +133,9 @@ html { scroll-padding: calc(var(--nav-h) + 20px) 0 96px; }
 }
 .display--light { color: #fff; }
 
-/* a section opens centered, the way a product page does: a head, one
-   line under it, then the thing itself */
+/* a head, one line under it, then the thing itself. Centered over the
+   picture cards; ranged left where the section below it reads left to
+   right (the readout). */
 .head {
   max-width: 900px; margin: 0 auto clamp(28px, 3.4vw, 44px);
   text-align: center;
@@ -135,7 +146,9 @@ html { scroll-padding: calc(var(--nav-h) + 20px) 0 96px; }
   color: var(--ink-2);
   text-wrap: pretty;
 }
-.head--light .head__sub { color: rgba(255, 255, 255, 0.66); }
+.head--light .head__sub { color: var(--ink-2); }
+.head--left { max-width: none; margin-bottom: clamp(32px, 4vw, 56px); text-align: left; }
+.head--left .display { max-width: 17ch; }
 
 /* ============================================================
    BUTTONS
@@ -160,9 +173,7 @@ html { scroll-padding: calc(var(--nav-h) + 20px) 0 96px; }
 .btn--lg { --pad-y: 16px; --pad-x: 32px; font-size: 16.5px; }
 .btn--block { width: 100%; }
 
-.btn--accent { background: var(--accent); color: #fff; }
-/* the LED green, for the one ask on a dark ground and in the launch bar */
-.btn--led { background: var(--sensor); color: #04231a; }
+.btn--accent, .btn--led { background: var(--accent); color: var(--accent-ink); }
 .btn--ghost { background: transparent; color: var(--ink); border-color: var(--line-2); }
 
 /* a secondary way on, set as an underlined link rather than a second button */
@@ -178,26 +189,17 @@ html { scroll-padding: calc(var(--nav-h) + 20px) 0 96px; }
    un-hover, so a tapped button would keep the raised state. */
 @media (hover: hover) {
   .btn--ghost:hover { border-color: var(--ink); background: var(--paper); }
-  .btn--accent:hover { background: var(--accent-dk); }
-  .btn--led:hover { background: #5be07c; }
+  .btn--accent:hover, .btn--led:hover { background: var(--accent-dk); }
 }
 
-:focus-visible { outline: 2.5px solid var(--green-ink); outline-offset: 3px; border-radius: 6px; }
+:focus-visible { outline: 2.5px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
 .btn:focus-visible, .swatch:focus-visible { border-radius: 999px; }
-/* dark grounds: lift the ring off a white halo */
-.hero :focus-visible, .inside :focus-visible, .cta :focus-visible, .film :focus-visible, .launchbar :focus-visible {
-  outline-color: #fff;
-  box-shadow: 0 0 0 5px rgba(48, 209, 88, 0.6);
-}
 
 /* ============================================================
    NAV
    ============================================================ */
 .nav {
   position: sticky; top: 0; z-index: 60;
-  background: rgba(255, 255, 255, 0.92);
-  -webkit-backdrop-filter: saturate(1.4) blur(14px);
-  backdrop-filter: saturate(1.4) blur(14px);
   border-bottom: 1px solid var(--line);
 }
 .nav__inner {
@@ -211,7 +213,7 @@ html { scroll-padding: calc(var(--nav-h) + 20px) 0 96px; }
   /* two words; a fallback font could break them before the webfont lands */
   white-space: nowrap;
 }
-.brand__mark { width: 22px; height: 22px; display: block; flex: none; }
+.brand__mark { display: block; flex: none; }
 /* the stage is part of the wordmark: this is a prototype, and the page
    never pretends otherwise */
 .brand__tag {
@@ -229,6 +231,9 @@ html { scroll-padding: calc(var(--nav-h) + 20px) 0 96px; }
 }
 @media (hover: hover) { .nav__links a:hover { color: var(--ink); } }
 .nav__right { display: flex; align-items: center; gap: 12px; }
+/* an outline, so there is one filled button on screen: the launch bar's */
+.nav__right .btn--accent { background: transparent; color: var(--ink); border-color: var(--line-2); }
+@media (hover: hover) { .nav__right .btn--accent:hover { background: #fff; color: #000; border-color: #fff; } }
 .nav__toggle {
   display: none; background: none; border: 0; color: var(--ink);
   width: 44px; height: 44px; align-items: center; justify-content: center; cursor: pointer;
@@ -267,45 +272,41 @@ html { scroll-padding: calc(var(--nav-h) + 20px) 0 96px; }
 
    Laid out after makoma.io's landing (Ryan's reference, 13 Nov 2026):
    the film fills the whole first screen, the headline sits centred at
-   the top, the calls to action are stacked at the foot (one
-   wide, then two splitting a row), and the nav shows only the wordmark
-   until the film has scrolled away (.nav--over, at the end of this file).
+   the top, the calls to action are stacked at the foot (one wide, then
+   two splitting a row), and the nav shows only the wordmark until the
+   film has scrolled away (.nav--over, at the end of this file).
 
-   The film is dark in every colour scheme, so every colour here is a
-   literal: the palette tokens are light-ground colours.
+   The wall behind the headline is dark enough for white (8:1). The podium
+   the buttons land on is not, so everything on it is black.
    ============================================================ */
 .hero {
-  --film-ink: #f0dcca;   /* the almond ground, used here as the light on the film */
   position: relative; isolation: isolate;
   /* slides up under the sticky nav (its height plus its hairline) */
   margin-top: calc(-1 * (var(--nav-h) + 1px));
   min-height: 100vh; min-height: 100svh;
   display: flex;
   overflow: hidden;
-  background: #050506;
+  background: #952900;   /* the wall, for the moment before the poster */
   color: #fff;
+  /* How far the film hangs below the fold. Its scale follows the width, so
+     on a short wide window it is slid down until the ring sits halfway
+     between the headline and the buttons; on a tall one it stands on the
+     bottom edge. 23.2vw is how far the ring's centre is above the film's
+     foot. */
+  --drop: max(0px, 23.2vw - 39vh);
 }
+@media (orientation: portrait) { .hero { --drop: max(0px, 67.9vw - 40vh); } }
 .hero__film {
-  position: absolute; inset: 0; z-index: -2;
-  width: 100%; height: 100%;
-  object-fit: cover; object-position: center;
+  position: absolute; left: 0; top: 0; z-index: -1;
+  width: 100%; height: calc(100% + var(--drop));
+  object-fit: cover; object-position: 50% 100%;
   display: block; pointer-events: none;
-}
-/* Dark at both ends, where the type sits, and nearly clear across the
-   middle, where the ring is. The film has a pale glow and a tan wall in
-   it; the headline has to hold over both. */
-.hero__scrim {
-  position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: linear-gradient(180deg,
-    rgba(5, 5, 6, 0.8) 0%, rgba(5, 5, 6, 0.56) 26%,
-    rgba(5, 5, 6, 0.14) 46%, rgba(5, 5, 6, 0.2) 58%,
-    rgba(5, 5, 6, 0.7) 78%, rgba(5, 5, 6, 0.94) 100%);
 }
 .hero__inner {
   position: relative;
   display: flex; flex-direction: column;
-  width: 100%; max-width: 940px; margin: 0 auto;
-  padding: calc(var(--nav-h) + clamp(28px, 6.5vh, 60px)) 24px clamp(14px, 2.6vh, 24px);
+  width: 100%; max-width: 1100px; margin: 0 auto;
+  padding: calc(var(--nav-h) + clamp(12px, 3.6vh, 44px)) 20px clamp(18px, 3.4vh, 32px);
   text-align: center;
 }
 /* all the free height goes between the headline and the buttons, so the
@@ -313,74 +314,58 @@ html { scroll-padding: calc(var(--nav-h) + 20px) 0 96px; }
 .hero__gap { flex: 1 1 0; min-height: 40px; }
 .hero__title {
   margin: 0;
-  font-weight: 500;
-  font-size: clamp(2.5rem, 1.1rem + 5.6vw, 4.6rem);
-  line-height: 1.02;
-  letter-spacing: -0.03em;
+  font-weight: 600;
+  /* the second limit keeps two lines clear of the ring on a short window */
+  font-size: clamp(2.3rem, min(1.2rem + 5.2vw, 8vh), 5.6rem);
+  line-height: 0.98;
+  letter-spacing: -0.038em;
   color: #fff;
   text-wrap: balance;
-  text-shadow: 0 2px 26px rgba(5, 5, 6, 0.55);
 }
 /* the second phrase takes a line of its own at every width, as the
-   reference's does. Upright, not italic: Ryan found the italic read as
-   AI-made (13 Nov 2026). */
-.hero__title em { display: block; font-style: normal; color: var(--film-ink); white-space: nowrap; }
+   reference's does. Upright and the same white: Ryan found the italic read
+   as AI-made (13 Nov 2026), and a tinted phrase reads the same way. */
+.hero__title em { display: block; font-style: normal; white-space: nowrap; }
 
 .hero__acts {
   display: grid; gap: 10px;
   width: 100%; max-width: 440px; margin: 0 auto;
 }
 .hero__pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.hero__acts .btn { min-width: 0; font-weight: 600; letter-spacing: 0; }
-.hero__cta {
-  --pad-y: 17px; font-size: 15.5px;
-  background: var(--film-ink); color: #17130f;
-}
-.hero__alt {
-  --pad-y: 15px; --pad-x: 8px; font-size: 14.5px;
-  border-color: rgba(240, 220, 202, 0.38); color: var(--film-ink);
-  text-shadow: 0 1px 12px rgba(5, 5, 6, 0.6);
-}
+.hero__acts .btn { min-width: 0; letter-spacing: 0; }
+.hero__cta { --pad-y: 17px; font-size: 16px; background: #000; color: #fff; }
+/* white and filled, not see-through: the podium's edge runs behind them
+   and would rule a line through the words */
+.hero__alt { --pad-y: 14px; --pad-x: 8px; font-size: 14.5px; background: #fff; color: #000; }
 @media (hover: hover) {
-  .hero__cta:hover { background: #fff; }
-  .hero__alt:hover { border-color: rgba(240, 220, 202, 0.8); background: rgba(240, 220, 202, 0.07); color: #fff; }
+  .hero__cta:hover { background: #2b2b2b; }
+  .hero__alt:hover { background: #dedede; }
 }
-/* says there is more below without being a fourth button */
-.hero__cue {
-  display: block; width: 1px; height: 26px;
-  margin: clamp(10px, 1.8vh, 16px) auto 0;
-  background: linear-gradient(rgba(240, 220, 202, 0), rgba(240, 220, 202, 0.55));
-  transform-origin: top;
-  animation: hero-cue 2.4s var(--ease) infinite;
+/* a short laptop window: slimmer buttons, so the ring stands clear of them */
+@media (max-height: 800px) {
+  .hero__acts, .hero__pair { gap: 8px; }
+  .hero__cta { --pad-y: 14px; }
+  .hero__alt { --pad-y: 11px; }
 }
-@keyframes hero-cue {
-  0% { transform: scaleY(0.2); opacity: 0; }
-  40% { opacity: 1; }
-  100% { transform: scaleY(1); opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) { .hero__cue { animation: none; } }
-/* short and wide (a phone on its side): the copy closes up into the
-   middle of the gradient, so the middle gets darker */
+/* short and wide (a phone on its side): there is no room to stack ring and
+   words, so the words go left, and the film is drawn wider than the screen
+   to bring the ring out to the right of them */
 @media (orientation: landscape) and (max-height: 560px) {
-  .hero__scrim {
-    background: linear-gradient(180deg,
-      rgba(5, 5, 6, 0.82) 0%, rgba(5, 5, 6, 0.6) 34%, rgba(5, 5, 6, 0.6) 62%, rgba(5, 5, 6, 0.92) 100%);
-  }
-  .hero__inner { padding-top: calc(var(--nav-h) + 8px); }
-  .hero__title { font-size: clamp(2rem, 5.4vw, 2.9rem); }
-  .hero__gap { min-height: 18px; }
-  .hero__acts { max-width: 560px; grid-template-columns: 1fr 1.2fr; }
-  .hero__cta { --pad-y: 13px; }
-  .hero__alt { --pad-y: 12px; }
+  .hero { --drop: max(0px, 33.6vw - 45vh); }
+  .hero__film { width: 145%; max-width: none; }
+  .hero__inner { max-width: none; margin: 0; width: 52%; padding: calc(var(--nav-h) + 4px) 0 20px 32px; text-align: left; }
+  .hero__title { font-size: clamp(1.9rem, 5vw, 2.7rem); }
+  .hero__gap { min-height: 14px; }
+  .hero__acts { margin: 0; max-width: 340px; }
+  .hero__cta { --pad-y: 12px; }
+  .hero__alt { --pad-y: 10px; font-size: 14px; }
 }
 
 /* ============================================================
    SECTIONS
    ============================================================ */
 .section { padding: clamp(64px, 7vw, 108px) 0; }
-/* the first section comes straight off the hero, whose black already
-   separates the two: it needs a gap, not a second full section break */
-#does { padding-top: clamp(48px, 5vw, 76px); }
+#does { padding-top: var(--does-top); }
 .section--tint { background: var(--paper-2); }
 
 /* the grey studio stage a render sits on, as big as the page allows */
@@ -393,34 +378,10 @@ html { scroll-padding: calc(var(--nav-h) + 20px) 0 96px; }
 
 /* ------------------------------------------------------------
    WHAT IT DOES
-   No hard edges on either side. The hero's black eases into charcoal as
-   the section opens, so there is a change of tone without a line, and
-   the charcoal eases into the light grey of the section below in empty
-   space under the features, so no text ever sits on the mid-grey. The
-   features sit on picture cards below the title.
+   Black, cut hard against the hero film. The app films were shot on
+   black, so the phones come straight up out of the ground.
    ------------------------------------------------------------ */
-.does {
-  --sheet: #1c1c1f;
-  --fade-in: clamp(150px, 16vw, 240px);
-  --fade-out: clamp(170px, 19vw, 300px);
-  /* Both fades are eased (smoothstep, sampled at quarters) rather than
-     linear: a straight dark-to-light ramp bunches its change in the middle
-     and prints as a flat grey band. */
-  background: linear-gradient(to bottom,
-    #000 0,
-    #040405 calc(var(--fade-in) * 0.25),
-    #0e0e10 calc(var(--fade-in) * 0.5),
-    #18181b calc(var(--fade-in) * 0.75),
-    var(--sheet) var(--fade-in),
-    var(--sheet) calc(100% - var(--fade-out)),
-    #3e3e41 calc(100% - var(--fade-out) * 0.75),
-    #89898b calc(100% - var(--fade-out) * 0.5),
-    #d3d3d5 calc(100% - var(--fade-out) * 0.25),
-    var(--paper-2) 100%);
-  /* the usual bottom padding, plus the room the fade out needs */
-  padding-bottom: calc(clamp(40px, 5vw, 72px) + var(--fade-out));
-  color: #fff;
-}
+.does { --does-top: clamp(64px, 8vw, 120px); }
 .does { position: relative; }
 .does > .wrap { position: relative; z-index: 1; }
 
@@ -431,7 +392,7 @@ html { scroll-padding: calc(var(--nav-h) + 20px) 0 96px; }
 .does__trace {
   --trace-h: clamp(90px, 11vw, 150px);
   position: absolute; left: 0; right: 0; z-index: 0;
-  top: calc(clamp(48px, 5vw, 76px) + var(--display-size) * 0.52 - var(--trace-h) * 0.7);
+  top: calc(var(--does-top) + var(--display-size) * 0.52 - var(--trace-h) * 0.7);
   height: var(--trace-h);
   pointer-events: none;
   -webkit-mask-image: linear-gradient(to right,
@@ -455,10 +416,9 @@ html { scroll-padding: calc(var(--nav-h) + 20px) 0 96px; }
 .does__trace.in svg { animation: traceWipe 2.4s linear 0.2s forwards; }
 @keyframes traceWipe { to { clip-path: inset(-24px 0 -24px 0); } }
 .does__trace-ink {
-  fill: none; stroke: var(--sensor); stroke-width: 2;
+  fill: none; stroke: #fff; stroke-width: 2.5;
   stroke-linecap: round; stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
-  filter: drop-shadow(0 0 6px rgba(48, 209, 88, 0.45));
 }
 @media (prefers-reduced-motion: reduce) {
   .does__trace svg { clip-path: none; }
@@ -480,23 +440,26 @@ html { scroll-padding: calc(var(--nav-h) + 20px) 0 96px; }
 /* The three features as picture cards, the way Oura, Ultrahuman and
    RingConn show theirs: a rounded card, its picture on top at a 4:5 crop,
    the channel stroke, heading and text under it. Three across on a
-   desktop, a row you swipe on a phone. */
+   desktop, a row you swipe on a phone. The third is wider: it is the ring
+   itself, on a hand, and the other two are screens. */
 .cards {
   list-style: none; margin: 0; padding: 0;
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(14px, 1.8vw, 24px);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: clamp(14px, 1.6vw, 20px);
 }
 .card { display: flex; }
 .card__in {
   display: flex; flex-direction: column; width: 100%;
   border-radius: var(--radius-lg); overflow: hidden;
-  background: #26262a;
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: var(--panel);
 }
 .card__img {
   margin: 0; aspect-ratio: 4 / 5; overflow: hidden;
   background: #000;
 }
+/* the wide card takes its height from the two beside it, so the three
+   pictures end on one line */
+@media (min-width: 1081px) { .card--pulse .card__img { aspect-ratio: 1.4 / 1.25; } }
 .card__img img, .card__img video {
   width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block;
   transition: transform 0.7s var(--ease-out);
@@ -508,8 +471,7 @@ html { scroll-padding: calc(var(--nav-h) + 20px) 0 96px; }
   margin: 0; font-weight: 650; letter-spacing: -0.022em; color: #fff;
   font-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.4rem); line-height: 1.2;
 }
-.card__txt p { margin: 10px 0 0; color: rgba(255, 255, 255, 0.7); font-size: 1rem; line-height: 1.6; }
-.does .abbr { color: #fff; }
+.card__txt p { margin: 10px 0 0; max-width: 44ch; color: var(--ink-2); font-size: 1rem; line-height: 1.6; }
 /* the two abbreviations, set a touch heavier and smaller than the
    sentence around them. In the site's sans: Ryan had the mono face taken
    off the whole site (13 Nov 2026). */
@@ -531,7 +493,6 @@ html { scroll-padding: calc(var(--nav-h) + 20px) 0 96px; }
   background: #fff;
   border-radius: var(--radius-md);
   padding: clamp(18px, 2.6vw, 34px) clamp(18px, 2.8vw, 38px) clamp(12px, 1.6vw, 20px);
-  box-shadow: 0 1px 2px rgba(10, 10, 12, 0.05), 0 12px 32px rgba(10, 10, 12, 0.06);
 }
 
 /* Lanes and the time axis share one key column so every tick lines up
@@ -552,8 +513,6 @@ html { scroll-padding: calc(var(--nav-h) + 20px) 0 96px; }
   letter-spacing: -0.035em; line-height: 1; font-variant-numeric: tabular-nums;
 }
 .lane__val small { font-size: 12px; font-weight: 600; letter-spacing: 0.02em; margin-left: 5px; color: var(--ink-3); }
-.lane--pulse .lane__val { color: var(--pulse-ink); }
-.lane--eda   .lane__val { color: var(--green-ink); }
 
 .lane__trace { width: 100%; display: block; }
 .lane--pulse .lane__trace { height: 76px; }
@@ -561,8 +520,10 @@ html { scroll-padding: calc(var(--nav-h) + 20px) 0 96px; }
 
 .chart-rest { fill: none; stroke: var(--line-2); stroke-width: 1; stroke-dasharray: 2 6; }
 .chart-ink { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.chart-ink--pulse { stroke: var(--pulse-ink); stroke-width: 2; }
-.chart-ink--eda   { stroke: var(--green-ink); stroke-width: 2.4; }
+/* the pulse every ring already reads, thin and grey; the skin signal in
+   heavy ink */
+.chart-ink--pulse { stroke: var(--trace-2); stroke-width: 1.8; }
+.chart-ink--eda   { stroke: var(--ink); stroke-width: 3.2; }
 
 /* one-shot pen stroke, keyed off the section reveal. pathLength="1" on
    the path normalizes the dash math whatever the geometry is. Linear,
@@ -579,7 +540,7 @@ html { scroll-padding: calc(var(--nav-h) + 20px) 0 96px; }
 /* a note against the biggest rise, placed from the data */
 .lane__mark {
   position: absolute; top: 2px; z-index: 2;
-  font-size: 12px; font-weight: 500; color: var(--green-ink); white-space: nowrap;
+  font-size: 12.5px; font-weight: 600; color: var(--ink); white-space: nowrap;
 }
 .lane__mark::after {
   content: ''; position: absolute; left: 5px; top: 100%;
@@ -592,7 +553,7 @@ html { scroll-padding: calc(var(--nav-h) + 20px) 0 96px; }
   border-top: 1px solid var(--line);
 }
 .tick { position: absolute; top: 0; width: 1px; height: 4px; background: var(--line-2); }
-.tick--major { height: 8px; background: rgba(11, 11, 13, 0.35); }
+.tick--major { height: 8px; background: rgba(0, 0, 0, 0.35); }
 .tick i {
   position: absolute; left: 0; top: 11px; transform: translateX(-50%);
   font-style: normal; font-size: 10.5px; font-weight: 500;
@@ -601,7 +562,7 @@ html { scroll-padding: calc(var(--nav-h) + 20px) 0 96px; }
 }
 
 .strip-chart__cap {
-  margin: 18px auto 0; max-width: 64ch; text-align: center;
+  margin: 18px 0 0; max-width: 72ch; padding: 0 clamp(4px, 1vw, 12px);
   font-size: 13px; line-height: 1.5; color: var(--ink-3);
 }
 
@@ -619,8 +580,8 @@ html { scroll-padding: calc(var(--nav-h) + 20px) 0 96px; }
   width: 40px; height: 16px; flex: none;
   stroke-linecap: round; stroke-linejoin: round;
 }
-.sig-note--hr  .sig-note__key { stroke: var(--pulse-ink); stroke-width: 2; }
-.sig-note--eda .sig-note__key { stroke: var(--green-ink); stroke-width: 2.4; }
+.sig-note--hr  .sig-note__key { stroke: var(--trace-2); stroke-width: 1.8; }
+.sig-note--eda .sig-note__key { stroke: var(--ink); stroke-width: 3; }
 .sig-note p { margin: 12px 0 0; color: var(--ink-2); font-size: 1.02rem; line-height: 1.6; max-width: 48ch; }
 
 /* ============================================================
@@ -696,17 +657,8 @@ html { scroll-padding: calc(var(--nav-h) + 20px) 0 96px; }
   text-shadow: 0 1px 12px rgba(0, 0, 0, 0.85);
 }
 .film__parts b { font-weight: 650; color: #fff; }
-/* With the film carrying Inside the band, the next section follows the
-   film's black directly, so it eases out of black the way Signals eases
-   into it (smoothstep at quarters), in extra padding with nothing on it. */
-.film--labeled + .section { position: relative; padding-top: calc(clamp(64px, 7vw, 108px) + 70px); }
-.film--labeled + .section::before {
-  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 160px; pointer-events: none;
-  background: linear-gradient(to bottom,
-    #000 0, rgba(0, 0, 0, 0.84) 25%, rgba(0, 0, 0, 0.5) 50%, rgba(0, 0, 0, 0.16) 75%, transparent 100%);
-}
-.film__progress { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: rgba(255, 255, 255, 0.14); }
-.film__progress span { display: block; height: 100%; width: 100%; background: var(--sensor); transform-origin: left center; }
+.film__progress { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255, 255, 255, 0.14); }
+.film__progress span { display: block; height: 100%; width: 100%; background: #fff; transform-origin: left center; }
 
 /* ============================================================
    INSIDE THE BAND (black)
@@ -715,7 +667,7 @@ html { scroll-padding: calc(var(--nav-h) + 20px) 0 96px; }
    The part number rides under each heading, small, for the people who
    want to look it up.
    ============================================================ */
-.inside { background: var(--void); color: #fff; padding: clamp(64px, 7vw, 108px) 0; }
+.inside { padding: clamp(64px, 7vw, 108px) 0; }
 .inside__grid {
   display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   gap: clamp(32px, 5vw, 96px); align-items: start;
@@ -723,7 +675,6 @@ html { scroll-padding: calc(var(--nav-h) + 20px) 0 96px; }
 .inside__aside { position: sticky; top: calc(var(--nav-h) + 32px); }
 .inside__stage {
   aspect-ratio: 1 / 1;
-  background: radial-gradient(120% 100% at 50% 40%, #24282d, #0a0b0d 78%);
 }
 
 .inside__list { display: flex; flex-direction: column; gap: clamp(36px, 4.5vw, 60px); padding-top: clamp(0px, 3vw, 40px); }
@@ -743,9 +694,10 @@ html { scroll-padding: calc(var(--nav-h) + 20px) 0 96px; }
 
 /* ============================================================
    FINISHES
-   Laid out like the product page in the references: the render large
-   on a grey stage, and beside it the name, the swatches, the chosen
-   finish, and the one thing you can do about it.
+   Laid out like the product page in the references: the render large,
+   and beside it the name, the swatches, the chosen finish, and the one
+   thing you can do about it. On light grey, so it stands off the
+   white sections either side.
    ============================================================ */
 .config {
   display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
@@ -763,7 +715,7 @@ html { scroll-padding: calc(var(--nav-h) + 20px) 0 96px; }
 .config__name { margin: 0; font-size: 15px; font-weight: 600; color: var(--ink-3); }
 .config__title {
   margin: 8px 0 0; font-weight: 600; letter-spacing: -0.034em; line-height: 1.04;
-  font-size: clamp(2.2rem, 1.5rem + 2.4vw, 3.4rem);
+  font-size: var(--display-size-s);
   text-wrap: balance;
 }
 .config__opt { margin-top: clamp(32px, 4vw, 52px); }
@@ -776,10 +728,10 @@ html { scroll-padding: calc(var(--nav-h) + 20px) 0 96px; }
   padding: 0; cursor: pointer;
   border: 0;
   /* the ring around the chosen one is drawn off the swatch, not on it */
-  box-shadow: 0 0 0 1px var(--line-2), inset 0 1px 2px rgba(255, 255, 255, 0.35);
+  box-shadow: none;
   transition: box-shadow 0.18s var(--ease), transform 0.18s var(--ease);
 }
-.swatch[aria-pressed='true'] { box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px var(--ink); }
+.swatch[aria-pressed='true'] { box-shadow: 0 0 0 4px var(--paper), 0 0 0 6.5px var(--ink); }
 @media (hover: hover) { .swatch:hover { transform: scale(1.05); } }
 /* the swatches double as a vote: whichever one is picked goes in with
    the signup as fields[finish] */
@@ -787,12 +739,11 @@ html { scroll-padding: calc(var(--nav-h) + 20px) 0 96px; }
 
 .config__status { margin-top: clamp(32px, 4vw, 48px); padding-top: 26px; border-top: 1px solid var(--line); }
 .tally__bar { display: flex; gap: 4px; }
-.tally__seg { height: 6px; flex: 1; border-radius: 3px; background: rgba(11, 11, 13, 0.1); }
-.tally__seg--done { background: var(--sensor); }
-.tally__seg--wip { background: var(--gold); }
+.tally__seg { height: 6px; flex: 1; border-radius: 3px; background: rgba(0, 0, 0, 0.18); }
+.tally__seg--done { background: #000; }
+.tally__seg--wip { background: #7a7a7a; }
 .statusline__read { margin: 14px 0 0; font-size: 14.5px; line-height: 1.55; color: var(--ink-2); }
-.statusline__read .is-done { color: var(--green-ink); font-weight: 650; }
-.statusline__read .is-wip { color: var(--gold-ink); font-weight: 650; }
+.statusline__read b { color: var(--ink); font-weight: 650; }
 
 .config__cta { margin-top: 26px; }
 .config__fine { margin: 12px 0 0; font-size: 13.5px; color: var(--ink-3); text-align: center; }
@@ -808,7 +759,7 @@ html { scroll-padding: calc(var(--nav-h) + 20px) 0 96px; }
   display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   gap: clamp(28px, 5vw, 96px); align-items: center;
 }
-.build__title { font-size: clamp(2.2rem, 1.5rem + 2.4vw, 3.4rem); max-width: 11ch; }
+.build__title { font-size: var(--display-size-s); max-width: 11ch; }
 .build__date { margin: 18px 0 10px; font-size: 14.5px; font-weight: 600; color: var(--ink-3); }
 .build__lede { margin: 0 0 14px; max-width: 44ch; color: var(--ink-2); font-size: 1.08rem; line-height: 1.6; text-wrap: pretty; }
 .build__lede abbr { text-decoration: none; }
@@ -817,7 +768,7 @@ html { scroll-padding: calc(var(--nav-h) + 20px) 0 96px; }
 .build__photo {
   width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover;
   border-radius: var(--radius-lg);
-  /* the table's own grey, so nothing flashes almond while it decodes */
+  /* the table's own grey, so nothing flashes white while it decodes */
   background: #3a3a3c;
 }
 .build__fig figcaption {
@@ -860,13 +811,15 @@ html { scroll-padding: calc(var(--nav-h) + 20px) 0 96px; }
 
 /* ============================================================
    SIGNUP
-   The one section that asks for something gets its own ground: a deep
-   green-black. The drawing sits beside it, inverted onto the green so
-   the sheet reads as a backlit plot rather than a pasted-in JPEG.
+   The page ends where the outro film does. Beside the form the ring
+   turns, the sun comes up behind it, and it becomes the mark; the film's
+   black is the band's black, so it has no frame. (/subscribed shows the
+   drawing sheet in its place, inverted to white lines.)
    ============================================================ */
-.cta { background: var(--forest); color: #fff; padding: clamp(64px, 7vw, 108px) 0; }
+.cta { padding: clamp(64px, 7vw, 108px) 0; }
+.markfilm { display: block; width: 100%; height: auto; aspect-ratio: 1; }
 .cta__grid {
-  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: clamp(32px, 5vw, 80px); align-items: center;
 }
 .cta__lede { margin: 22px 0 0; color: rgba(255, 255, 255, 0.72); font-size: 1.12rem; max-width: 48ch; }
@@ -899,26 +852,26 @@ html { scroll-padding: calc(var(--nav-h) + 20px) 0 96px; }
 .signup input {
   flex: 1; min-width: 0;
   padding: 16px 22px; border-radius: var(--radius-sm);
-  border: 1px solid rgba(160, 220, 185, 0.22);
-  background: rgba(0, 0, 0, 0.24);
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  background: transparent;
   color: #fff;
   font-family: var(--font-sans); font-size: 16px;
 }
-.signup input::placeholder { color: rgba(214, 245, 226, 0.45); }
+.signup input::placeholder { color: rgba(255, 255, 255, 0.58); }
 .signup input:focus-visible { outline: 2.5px solid #fff; outline-offset: 2px; }
-.signup input:focus { border-color: var(--sensor); }
+.signup input:focus { border-color: #fff; }
 .signup input[aria-invalid='true'] { border-color: #ff6a5e; }
 .signup__err { margin: 12px 0 0; max-width: 46ch; font-size: 14.5px; color: #ffb3ac; }
 .cta__fine {
   margin: 18px 0 0; max-width: 46ch;
-  font-size: 13px; line-height: 1.5; color: rgba(214, 245, 226, 0.72);
+  font-size: 13px; line-height: 1.5; color: rgba(255, 255, 255, 0.72);
 }
-.cta__fine a { color: #fff; border-bottom: 1px solid rgba(214, 245, 226, 0.4); }
+.cta__fine a { color: #fff; border-bottom: 1px solid rgba(255, 255, 255, 0.4); }
 @media (hover: hover) { .cta__fine a:hover { border-color: #fff; } }
 
 .cta__sheet {
   border-radius: var(--radius-lg); overflow: hidden;
-  background: var(--forest-2);
+  background: var(--panel);
   padding: clamp(16px, 2vw, 28px);
 }
 /* the sheet is black line art on white, so inverting it prints the
@@ -939,10 +892,7 @@ html { scroll-padding: calc(var(--nav-h) + 20px) 0 96px; }
    ============================================================ */
 .launchbar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 55;
-  background: rgba(11, 11, 13, 0.94);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-  color: #fff;
+  border-top: 1px solid var(--line);
   transform: translateY(110%);
   transition: transform 0.45s var(--ease-out);
 }
@@ -961,7 +911,7 @@ html { scroll-padding: calc(var(--nav-h) + 20px) 0 96px; }
    FOOTER — read as the title block of an engineering drawing, the
    same convention the drawing sheet above already uses.
    ============================================================ */
-.colophon { background: var(--paper-3); padding: clamp(48px, 5.5vw, 72px) 0 40px; border-top: 1px solid rgba(11, 11, 13, 0.08); }
+.colophon { padding: clamp(24px, 3vw, 40px) 0 40px; }
 
 /* hairline ruled block: the 1px container background shows through the gaps */
 .titleblock {
@@ -1138,161 +1088,6 @@ html { scroll-padding: calc(var(--nav-h) + 20px) 0 96px; }
 }
 
 /* ============================================================
-   COLOUR SCHEMES UNDER TRIAL (?palette=…, see src/palette.ts)
-
-   Each scheme is five colours Ryan chose, given roles: a light page
-   ground, a tint for alternating sections, a mid tone, an accent, and a
-   deep band for Inside the band, the signup, the launch bar and every
-   primary button. Where a scheme's darkest colour was too light to carry
-   text (almond, petal), the band is that colour taken darker so button
-   and band text clear 4.5:1. Ink is the band's hue taken nearly black.
-
-   The green / red / gold of the sensing channels keep their meaning in
-   the readout and the part numbers; everything else takes the scheme.
-   The exploded-view film stays black: it is a film, not a section.
-   ============================================================ */
-[data-palette='almond'] {
-  --pal-bg: #f0dcca; --pal-bg2: #cdc6a5; --pal-mid: #8d9f87;
-  --pal-accent: #6f9283; --pal-deep: #696d7d; --pal-band: #3e4250; --pal-ink: #2a2c34;
-}
-[data-palette='linen'] {
-  --pal-bg: #e2e8dd; --pal-bg2: #b7d1da; --pal-mid: #95a3a4;
-  --pal-accent: #697268; --pal-deep: #4e5340; --pal-band: #4e5340; --pal-ink: #23261c;
-}
-[data-palette='blackberry'] {
-  --pal-bg: #ece2d0; --pal-bg2: #d5b9b2; --pal-mid: #bfb5af;
-  --pal-accent: #a26769; --pal-deep: #582c4d; --pal-band: #582c4d; --pal-ink: #2e1628;
-}
-[data-palette='petal'] {
-  --pal-bg: #f5e4d7; --pal-bg2: #e5d1d0; --pal-mid: #bdbbb6;
-  --pal-accent: #839788; --pal-deep: #73877b; --pal-band: #4c5a51; --pal-ink: #27302b;
-}
-
-/* re-point the page's own tokens, so every rule that reads them follows */
-[data-palette] {
-  --paper: color-mix(in srgb, #fff 55%, var(--pal-bg));
-  --paper-2: var(--pal-bg2);
-  --paper-3: var(--pal-bg);
-  --stage: color-mix(in srgb, var(--pal-bg) 55%, var(--pal-bg2));
-  --ink: var(--pal-ink);
-  --ink-2: color-mix(in srgb, var(--pal-ink) 80%, var(--pal-bg));
-  --ink-3: color-mix(in srgb, var(--pal-ink) 70%, var(--pal-bg));
-  --line: color-mix(in srgb, var(--pal-ink) 14%, transparent);
-  --line-2: color-mix(in srgb, var(--pal-ink) 22%, transparent);
-  --accent: var(--pal-band);
-  --accent-dk: color-mix(in srgb, var(--pal-band) 82%, #000);
-}
-[data-palette] body { background: var(--pal-bg); }
-[data-palette] ::selection { background: var(--pal-band); color: var(--pal-bg); }
-[data-palette] :focus-visible { outline-color: var(--pal-band); }
-
-[data-palette] .nav { background: color-mix(in srgb, var(--pal-bg) 90%, transparent); }
-
-[data-palette] .btn--led { background: var(--pal-band); color: var(--pal-bg); }
-@media (hover: hover) { [data-palette] .btn--led:hover { background: var(--accent-dk); } }
-
-/* ---- what it does: the hero ground eases into the tint below ---- */
-[data-palette] .does {
-  --sheet: color-mix(in srgb, var(--pal-bg) 75%, var(--pal-bg2));
-  /* The long fade-out was sized for the dark design, where charcoal runs
-     into light grey and no text may sit on the mid-tones. Here two pale
-     tints meet, so a shorter run reads just as soft, and the cards stop
-     leaving half a screen of empty colour above the Signals head. */
-  --fade-out: clamp(100px, 9vw, 140px);
-  background: linear-gradient(to bottom,
-    var(--pal-bg) 0,
-    var(--sheet) var(--fade-in),
-    var(--sheet) calc(100% - var(--fade-out)),
-    var(--does-end, var(--pal-bg2)) 100%);
-  color: var(--pal-ink);
-}
-/* Almond swaps two section colours: What it does takes the sage-green
-   (Dry Sage, the scheme's own tint) and Signals takes the blue from the
-   linen scheme (Pale Sky), so the page reads almond, green, blue. What it
-   does fades in from the almond hero and out into the blue. (Tried
-   before: blue What it does over sage Signals, and the blackberry rose.) */
-/* A pastel blue warmed toward the sage above it, so the two sections sit
-   together instead of contrasting: the pale blue (#dce7ea) with 15% of the
-   sage and 10% of the almond mixed in. More sage than that and it turns
-   grey-green. */
-[data-palette='almond'] { --almond-blue: #dce1de; }
-[data-palette='almond'] .does { --sheet: #cdc6a5; --does-end: var(--almond-blue); }
-/* A short fade from Signals into the black of the exploded-view film, so
-   the page does not cut from pale blue to black. Eased over four stops
-   (a straight ramp bands), in extra padding so no text sits in it. */
-[data-palette] #signals {
-  --signals-bg: var(--pal-bg2);
-  --fade-black: clamp(110px, 11vw, 170px);
-  background: linear-gradient(to bottom,
-    var(--signals-bg) 0,
-    var(--signals-bg) calc(100% - var(--fade-black)),
-    color-mix(in srgb, var(--signals-bg) 84%, #000) calc(100% - var(--fade-black) * 0.75),
-    color-mix(in srgb, var(--signals-bg) 50%, #000) calc(100% - var(--fade-black) * 0.5),
-    color-mix(in srgb, var(--signals-bg) 16%, #000) calc(100% - var(--fade-black) * 0.25),
-    #000 100%);
-  padding-bottom: calc(clamp(64px, 7vw, 108px) + var(--fade-black));
-}
-/* after the rule above, which it has to beat at equal specificity */
-[data-palette='almond'] #signals { --signals-bg: var(--almond-blue); }
-/* the readout's backing panel follows its section: a lighter blue, not the
-   sand it had on the sage */
-[data-palette='almond'] #signals .stage { background: color-mix(in srgb, #fff 50%, var(--almond-blue)); }
-[data-palette] .does .display--light { color: var(--pal-ink); }
-[data-palette] .does .head--light .head__sub { color: var(--ink-2); }
-[data-palette] .does__trace-ink { stroke: var(--pal-accent); filter: none; }
-[data-palette] .card__in { background: var(--paper); border-color: var(--line); }
-[data-palette] .card__txt h3 { color: var(--pal-ink); }
-[data-palette] .card__txt p { color: var(--ink-2); }
-[data-palette] .does .abbr { color: var(--pal-ink); }
-
-/* ---- the deep bands ---- */
-/* Inside the band comes straight after the exploded-view film, which ends
-   on black. On the dark design Inside is black too; here it is the band
-   colour, so it eases up out of the film's black the way Signals eases
-   down into it (smoothstep at quarters, because a straight ramp bands)
-   instead of cutting from black to slate on a hard line. Only white type
-   sits on it, and white reads at every step of the fade. */
-[data-palette] .inside {
-  --fade-band: clamp(96px, 10vw, 150px);
-  background: linear-gradient(to bottom,
-    #000 0,
-    color-mix(in srgb, var(--pal-band) 16%, #000) calc(var(--fade-band) * 0.25),
-    color-mix(in srgb, var(--pal-band) 50%, #000) calc(var(--fade-band) * 0.5),
-    color-mix(in srgb, var(--pal-band) 84%, #000) calc(var(--fade-band) * 0.75),
-    var(--pal-band) var(--fade-band));
-  padding-top: calc(clamp(64px, 7vw, 108px) + var(--fade-band) * 0.4);
-}
-[data-palette] .cta { background: var(--pal-band); }
-[data-palette] .cta__sheet { background: color-mix(in srgb, var(--pal-band) 88%, #fff); }
-[data-palette] .cta .btn--led, [data-palette] .launchbar .btn--led { background: var(--pal-bg); color: var(--pal-ink); }
-@media (hover: hover) {
-  [data-palette] .cta .btn--led:hover, [data-palette] .launchbar .btn--led:hover { background: #fff; }
-}
-[data-palette] .signup input { border-color: rgba(255, 255, 255, 0.24); background: rgba(0, 0, 0, 0.18); }
-[data-palette] .signup input::placeholder { color: rgba(255, 255, 255, 0.5); }
-[data-palette] .cta__fine { color: rgba(255, 255, 255, 0.74); }
-[data-palette] .cta__fine a { border-color: rgba(255, 255, 255, 0.4); }
-[data-palette] .launchbar { background: color-mix(in srgb, var(--pal-band) 95%, transparent); }
-[data-palette] .inside :focus-visible, [data-palette] .cta :focus-visible, [data-palette] .launchbar :focus-visible {
-  outline-color: #fff; box-shadow: none;
-}
-
-/* Finishes sits on the scheme's tint, which is darker than the page
-   ground --ink-3 was mixed for: the grey labels fell to 3.6:1 there, and
-   the green and gold of "5 done · 2 in progress" to about 3.2:1. Mixed
-   toward the tint instead, and the channel inks taken darker, they clear
-   4.5:1 on all four schemes' tints. */
-[data-palette] #finish {
-  --ink-3: color-mix(in srgb, var(--pal-ink) 82%, var(--pal-bg2));
-  --green-ink: #125a30;
-  --gold-ink: #68470d;
-}
-
-/* ---- the rest of the light sections ---- */
-[data-palette] .colophon { background: var(--pal-bg); }
-[data-palette] .tally__seg:not(.tally__seg--done):not(.tally__seg--wip) { background: color-mix(in srgb, var(--pal-ink) 12%, transparent); }
-
-/* ============================================================
    SKIP LINK
    First tab stop on every page: parked off screen until it has
    focus, then it drops in over the nav.
@@ -1316,11 +1111,6 @@ html { scroll-padding: calc(var(--nav-h) + 20px) 0 96px; }
    ------------------------------------------------------------ */
 .nav { transition: background-color 0.2s linear, border-color 0.2s linear; }
 .nav .brand, .nav .brand__tag { transition: color 0.2s linear, border-color 0.2s linear; }
-.nav.nav--over, [data-palette] .nav.nav--over {
-  background: transparent; border-bottom-color: transparent;
-  -webkit-backdrop-filter: none; backdrop-filter: none;
-}
-.nav--over .brand { color: #fff; }
+.nav.nav--over { background: transparent; border-bottom-color: transparent; }
 .nav--over .brand__tag { color: rgba(255, 255, 255, 0.72); border-left-color: rgba(255, 255, 255, 0.3); }
 .nav--over .nav__links, .nav--over .nav__right, .nav--over .mobile-menu { visibility: hidden; }
-.nav--over :focus-visible { outline-color: #fff; }
