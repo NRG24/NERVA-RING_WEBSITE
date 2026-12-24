@@ -136,19 +136,20 @@ under 1080px. Every light section opens with a **centered** `.head`.
    `pathLength` measures them in the stretched viewBox, so a dash draw quit at
    ~69% at 1440px. Its `Reveal` waits until it is a third of the way up the
    screen (`margin` prop) so the draw happens while you look at it.
-3. **`#signals`.** Words left, Ryan's ring right, no card and no chart. The
-   film (`public/nerva-rise.mp4`) rises from behind the section's bottom
-   edge, turns once and stops with both gold electrodes and the optical
-   sensor facing out. Stacks at 760 and below, ring last. It replaced a
-   fake readout (two generated traces, 72 bpm, 4.6 µS, a card in a card)
-   that Ryan called "vibecoded and wonky" on 24 Dec 2026: don't bring back
-   charts of made-up data. The line "The firmware that reads both is still
-   being written" is the page's disclosure; remove it only when it is untrue.
-   To re-cut the film: `nerva_air_levitate_ceramic_alpha.webm` (decode with
-   `-c:v libvpx-vp9` to keep its alpha) flattened on white, cropped
-   690x722+170+208, scaled to 1036x1084, luma lifted 1.4% so the ground
-   decodes as pure white. Not `nerva_air_levitate_white.mp4`: its edges are
-   rough and one electrode goes black.
+3. **`#signals`.** The skin-conductance record is the edge between a white
+   half and a black half, solid and the full width of the window
+   (`src/SkinSignal.tsx`). The headline stands over its calm part, the burst
+   climbs beside it, the copy is on the black below, which runs straight into
+   the exploded film. It fills from the left with scroll and back again; it
+   never plays by itself, because nothing is live. Two records, wide and
+   narrow (760 and below), each placed by its `arousal` curve.
+   How it got here, 24 Dec 2026: Ryan called the first version (two traces in
+   a card in a card, 72 bpm, 4.6 µS) "vibecoded and wonky", then turned down
+   a ring film in its place: "we dont need another visual hero of the ring
+   itself. i liked the idea of the eda signal, but didnt like the way it
+   appeared". So: the signal, no box, no axes, no made-up readings, no ring.
+   The small print "Drawn to show the shape, not recorded. The ring's firmware
+   is still being written." is the page's disclosure. Keep it until untrue.
 4. ~~`#stress`~~ **removed** at Ryan's ask ("we already said what we
    needed to say"). The comparison it drew lives on in the FAQ answer
    "How is it different from other smart rings?".
@@ -222,7 +223,7 @@ then the black signup band asking for beta testers. Share card is
 `public/og-prototype.jpg` (JPEG, 1200x630, cropped from the bench photo).
 The facts on it are only what Ryan said: the bench prototype works, next is
 Bluetooth testing on a VNA at UVM's lab, beta testers after that. It does
-**not** claim the ring reads live data; the "still being written" line in Signals
+**not** claim the ring reads live data; the small print in Signals
 and the build ledger say the same.
 **Photos carry EXIF, and Ryan's iPhone shots carry GPS.** Strip it on the
 way in (`convert in.jpg -auto-orient -strip ... out.webp`) and never commit
@@ -238,7 +239,8 @@ pass had all of those; don't bring them back.
 Every section is one flat ground and they meet at **hard edges**, no fades:
 - **Black** `#000`: nav, What it does, the exploded film, Inside, signup,
   launch bar, footer.
-- **White**: Signals, Progress, Questions and the reading pages.
+- **White, then black under the trace**: Signals.
+- **White**: Progress, Questions and the reading pages.
 - **Light grey** `#ededed`: Finishes.
 
 A primary button is black on a light ground and white on a black one. The

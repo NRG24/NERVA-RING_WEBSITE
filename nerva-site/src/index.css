@@ -52,7 +52,7 @@
 
 /* The black ground, and the grey one Finishes sits on. Each re-points the
    tokens, so whatever is inside follows without a rule of its own. */
-.nav, .does, .film, .inside, .cta, .launchbar, .colophon, .shopfoot {
+.nav, .does, .signal__ground, .film, .inside, .cta, .launchbar, .colophon, .shopfoot {
   --paper:   #000000;
   --paper-3: #000000;
   --ink:     #ffffff;
@@ -474,39 +474,41 @@ html { scroll-padding: calc(var(--nav-h) + 20px) 0 96px; }
 }
 
 /* ------------------------------------------------------------
-   THE TWO SENSORS
-   White, no card: the film's own ground is white, so the ring stands on
-   the page. The film sits flush on the section's bottom edge because the
-   ring comes up from behind it.
+   THE SIGNAL
+   The skin-conductance record is the edge between white and black, the
+   full width of the window. The headline stands in the quiet part of it.
    ------------------------------------------------------------ */
-.sense { padding-bottom: 0; overflow: clip; }
-.sense__in {
-  display: grid; align-items: end;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
-  column-gap: clamp(28px, 4vw, 60px);
+.signal__sky {
+  position: relative;
+  padding: clamp(64px, 7vw, 108px) 0 clamp(120px, 14vw, 210px);
 }
-.sense__words {
-  position: relative; z-index: 1;
-  align-self: center; padding-bottom: clamp(64px, 7vw, 108px);
+.signal__sky .wrap { position: relative; }
+.signal__sky .display { font-size: var(--display-size-s); max-width: 9.6em; }
+/* one pixel into the black below, so no seam shows between them */
+.signal__trace {
+  position: absolute; left: 0; bottom: -1px;
+  width: 100%; height: calc(100% - 40px);
+  fill: var(--void);
 }
-.sense__words .display { font-size: var(--display-size-s); }
-.sense__words p { margin: 0; text-wrap: pretty; }
-.sense__words .sense__lead {
-  margin-top: clamp(24px, 2.6vw, 36px); max-width: 34ch;
-  font-size: clamp(1.2rem, 1.05rem + 0.55vw, 1.5rem); line-height: 1.42;
-  letter-spacing: -0.014em; color: var(--ink);
+.signal__narrow { display: none; }
+
+.signal__ground { padding: clamp(28px, 3.4vw, 52px) 0 clamp(72px, 9vw, 140px); }
+.signal__words {
+  display: grid; align-items: start;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  column-gap: clamp(32px, 6vw, 96px);
 }
-.sense__words .sense__also { margin-top: 20px; max-width: 46ch; color: var(--ink-2); }
-.sense__also a {
-  display: inline-block;
-  color: var(--ink); text-decoration: underline;
-  text-decoration-thickness: 1px; text-underline-offset: 4px;
+.signal__words p { margin: 0; text-wrap: pretty; }
+.signal__words .signal__lead {
+  max-width: 24ch;
+  font-size: clamp(1.45rem, 1.15rem + 1.05vw, 2.05rem); line-height: 1.26;
+  font-weight: 500; letter-spacing: -0.024em;
 }
-/* wider than its column: the frame has air around the ring, and the ring
-   should run up to the words, not float in half a page */
-.sense__film {
-  display: block; height: auto; max-width: none;
-  width: 118%; margin-left: -9%;
+.signal__more { max-width: 50ch; color: var(--ink-2); }
+.signal__words .signal__fine { margin-top: 20px; font-size: 0.88rem; color: var(--ink-3); }
+.signal__fine a {
+  display: inline-block; color: var(--ink);
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px;
 }
 
 /* ============================================================
@@ -914,8 +916,8 @@ html { scroll-padding: calc(var(--nav-h) + 20px) 0 96px; }
    ============================================================ */
 
 @media (max-width: 1080px) {
-  /* "Your electrodermal" has to fit one line of a half-width column */
-  .sense__words .display { font-size: min(var(--display-size-s), 4.9vw); }
+  /* keeps the headline inside the calm half of the record */
+  .signal__sky .display { font-size: min(var(--display-size-s), 4.9vw); }
 
   .nav__links { display: none; }
   .nav__toggle { display: flex; }
@@ -961,11 +963,13 @@ html { scroll-padding: calc(var(--nav-h) + 20px) 0 96px; }
 
 /* narrower than a tablet: the render goes on top and the words under it */
 @media (max-width: 760px) {
-  /* the words, then the ring under them at full width */
-  .sense__in { grid-template-columns: minmax(0, 1fr); }
-  .sense__words { padding-bottom: 8px; }
-  .sense__words .display { font-size: var(--display-size-s); }
-  .sense__film { width: 112%; margin-left: -6%; justify-self: start; }
+  /* no room beside the headline: the record gets its own height under it */
+  .signal__sky { padding-bottom: clamp(230px, 64vw, 380px); }
+  .signal__trace { height: clamp(220px, 60vw, 360px); }
+  .signal__sky .display { font-size: var(--display-size-s); }
+  .signal__wide { display: none; }
+  .signal__narrow { display: inline; }
+  .signal__words { grid-template-columns: minmax(0, 1fr); row-gap: 28px; }
 
   .inside__grid { grid-template-columns: 1fr; gap: 44px; }
   .inside__aside { position: static; }

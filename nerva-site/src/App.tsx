@@ -10,6 +10,7 @@ import ringMacro from './assets/ring-macro.webp'
 import doesToday from './assets/does-today.webp'
 import benchPhoto from './assets/proto-bench.webp'
 import { Mark } from './Mark.tsx'
+import { SkinSignal } from './SkinSignal.tsx'
 
 /* ---------- scroll reveal ---------- */
 function Reveal({ children, className = '', delay = 0, margin = '0px 0px -6% 0px' }: {
@@ -155,33 +156,6 @@ function Hero() {
         </div>
       </div>
     </section>
-  )
-}
-
-/* ---------- the two sensors ----------
-   Ryan's `nerva_air_levitate_ceramic_alpha`, laid on white and cropped to
-   the ring's path. It rises from behind the section's bottom edge, turns,
-   and stops with both gold electrodes and the optical sensor facing out:
-   the two things the copy beside it is about. */
-function SensorFilm() {
-  const film = usePlayOnce(0.45)
-  const alt = 'The NERVA Ring in black ceramic, tilted to show the inside of the band: two round gold electrodes with the lit optical sensor between them.'
-  if (!film.show) return <img className="sense__film" src="/nerva-rise-still.webp" width={1036} height={1084} loading="lazy" alt={alt} />
-  return (
-    <video
-      ref={film.ref}
-      className="sense__film"
-      src="/nerva-rise.mp4"
-      poster="/nerva-rise-poster.webp"
-      width={1036}
-      height={1084}
-      onError={film.fail}
-      muted
-      playsInline
-      preload="metadata"
-      disablePictureInPicture
-      aria-label={alt}
-    />
   )
 }
 
@@ -820,37 +794,40 @@ function App() {
           </div>
         </section>
 
-        {/* ---------------- TWO SIGNALS ----------------
-            Words left, the ring right, standing on the edge of the black
-            film below. Skin conductance leads because it is what the ring
-            is for; the pulse is the smaller note after it. The last line
-            is the page's word that nothing is being read yet: keep it
+        {/* ---------------- THE SIGNAL ----------------
+            Headline on white, copy on black, and the line between them is
+            a skin-conductance record. The small print is the page's word
+            that it is drawn and that nothing is being read yet: keep it
             until the firmware does. */}
-        <section className="section sense" id="signals">
-          <div className="wrap sense__in">
-            <div className="sense__words">
+        <section className="signal" id="signals">
+          <div className="signal__sky">
+            <SkinSignal />
+            <div className="wrap">
               <Reveal>
                 <h2 className="display">
                   Your electrodermal activity is a hidden window into your nervous system.
                 </h2>
               </Reveal>
-              <Reveal>
-                <p className="sense__lead">
-                  Two dry gold electrodes sit against your finger to read skin
-                  conductance, the sympathetic arousal signal clinical stress research
-                  relies on. Most rings leave it out.
-                </p>
-                <p className="sense__also">
-                  Between them, an optical sensor reads pulse and blood oxygen, as
-                  most rings do.
-                </p>
-                <p className="sense__also">
-                  The firmware that reads both is still being written.{' '}
-                  <a href="/science">How skin conductance works</a>
-                </p>
-              </Reveal>
             </div>
-            <SensorFilm />
+          </div>
+          <div className="signal__ground">
+            <div className="wrap signal__words">
+              <p className="signal__lead">
+                Each rise is your nervous system reacting to something. Two dry gold
+                electrodes inside the band are there to read it.
+              </p>
+              <div className="signal__more">
+                <p>
+                  It shows up as skin conductance, the sympathetic arousal signal
+                  clinical stress research relies on. Most rings leave it out. NERVA
+                  pairs it with pulse and blood oxygen, which most rings have.
+                </p>
+                <p className="signal__fine">
+                  Drawn to show the shape, not recorded. The ring’s firmware is still
+                  being written. <a href="/science">How skin conductance works</a>
+                </p>
+              </div>
+            </div>
           </div>
         </section>
 
