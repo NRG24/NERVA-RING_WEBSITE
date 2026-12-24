@@ -404,6 +404,9 @@ function FilmScroll({ labeled }: { labeled: boolean }) {
   const videoRef = useRef<HTMLVideoElement | null>(null)
   const [scrub, setScrub] = useState(false)
   const [progress, setProgress] = useState(0)
+  /* the film has landed on the scroll position at least once. Until then
+     the poster is showing, and the callouts would point at the wrong frame */
+  const [synced, setSynced] = useState(false)
   /* the pinned viewport the film is drawn into, for placing the callouts */
   const [vp, setVp] = useState(() => ({ w: document.documentElement.clientWidth, h: window.innerHeight }))
   useEffect(() => {
@@ -460,6 +463,15 @@ function FilmScroll({ labeled }: { labeled: boolean }) {
       if (dur && video.readyState >= 1) video.currentTime = p * (dur - 0.05)
     }
 
+    /* The film arrives after the page. Someone may already have scrolled to
+       it and stopped, so seek to where they are even though the scroll
+       position itself has not changed. */
+    const onReady = () => {
+      video.addEventListener('seeked', () => setSynced(true), { once: true })
+      lastP = -1
+      update()
+    }
+
     /* Scrubbing means seeking, and seeking needs the server to answer byte
        range requests. This used to assume no server would, and pulled the
        whole film down as a blob before the first frame could move, which
@@ -476,7 +488,7 @@ function FilmScroll({ labeled }: { labeled: boolean }) {
     const scrubOverNetwork = () => {
       video.preload = 'auto'
       video.src = FILM_SRC
-      video.addEventListener('loadedmetadata', update, { once: true })
+      video.addEventListener('loadedmetadata', onReady, { once: true })
     }
 
     const scrubFromBlob = () => {
@@ -485,7 +497,7 @@ function FilmScroll({ labeled }: { labeled: boolean }) {
         .then((blob) => {
           objectUrl = URL.createObjectURL(blob)
           video.src = objectUrl
-          video.addEventListener('loadedmetadata', update, { once: true })
+          video.addEventListener('loadedmetadata', onReady, { once: true })
         })
         .catch(() => {
           /* last resort: no scrub, just let it play */
@@ -534,7 +546,7 @@ function FilmScroll({ labeled }: { labeled: boolean }) {
      at least 62px from the next, with a leader back to the part. */
   const filmT = progress * (FILM_DUR - 0.05)
   const headOpacity = 1 - ramp(filmT, HEAD_OUT)
-  const labelOpacity = ramp(filmT, LABELS_IN) * (1 - ramp(filmT, LABELS_OUT))
+  const labelOpacity = !synced ? 0 : ramp(filmT, LABELS_IN) * (1 - ramp(filmT, LABELS_OUT))
   const s = Math.max(vp.w / FILM_W, vp.h / FILM_H)
   const ox = (vp.w - FILM_W * s) / 2
   const oy = (vp.h - FILM_H * s) / 2

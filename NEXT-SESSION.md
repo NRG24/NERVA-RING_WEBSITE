@@ -526,5 +526,10 @@ sign-in steps are in `launch/PLAN.md`.
   with libx264 and works fine through the proxy.
 - The bundled Playwright Chromium **does decode H.264** as of 24 Dec 2026
   (it did not before), so films can be checked in a headless run.
+- **The live site answers a Range request with a flat 200** (checked 24 Dec
+  2026), so desktop visitors get the exploded film as a blob, after the
+  page. Until it lands the callouts stay hidden (`synced` in `FilmScroll`).
+- Links straight to a section (`/#finish`) are handled by `followHash` in
+  `src/mount.tsx`; the browser alone cannot, since React draws the sections.
 - `vite preview` answers a zero-length Range with a 206 carrying the whole
   body, which is a dev-server quirk and not what Cloudflare does.
