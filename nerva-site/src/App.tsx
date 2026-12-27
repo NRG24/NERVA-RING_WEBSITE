@@ -13,12 +13,10 @@ import { Mark } from './Mark.tsx'
 import { SkinSignal } from './SkinSignal.tsx'
 
 /* ---------- scroll reveal ---------- */
-function Reveal({ children, className = '', delay = 0, margin = '0px 0px -6% 0px' }: {
+function Reveal({ children, className = '', delay = 0 }: {
   children: ReactNode
   className?: string
   delay?: number
-  /* how far into the viewport it has to come before it counts as seen */
-  margin?: string
 }) {
   const ref = useRef<HTMLDivElement | null>(null)
   const [shown, setShown] = useState(false)
@@ -28,11 +26,11 @@ function Reveal({ children, className = '', delay = 0, margin = '0px 0px -6% 0px
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setShown(true); return }
     const io = new IntersectionObserver(
       (entries) => entries.forEach((e) => { if (e.isIntersecting) { setShown(true); io.disconnect() } }),
-      { threshold: 0.14, rootMargin: margin },
+      { threshold: 0.14, rootMargin: '0px 0px -6% 0px' },
     )
     io.observe(el)
     return () => io.disconnect()
-  }, [margin])
+  }, [])
   return (
     <div
       ref={ref}
@@ -43,31 +41,6 @@ function Reveal({ children, className = '', delay = 0, margin = '0px 0px -6% 0px
     </div>
   )
 }
-
-const SPAN = 1000        // svg user units across the title trace
-
-/* The line behind the What it does title: one skin-conductance record,
-   placed rather than random, so each response lands clear of the title.
-   It has the shape of a real one: a fast rise, a slow decay, on a slowly drifting
-   tonic level. The middle of the line is masked out in CSS where the title
-   sits. The title covers 38 to 62% of a desktop and 23 to 77% of a small
-   phone, so there are two placements, one per breakpoint. */
-function titleTrace(bursts: { at: number; amp: number }[]) {
-  const base = 70
-  const pts: string[] = []
-  for (let x = 0; x <= SPAN; x += 4) {
-    let y = base - 2.2 * Math.sin(x / 130)
-    for (const b of bursts) {
-      const t = x - b.at
-      if (t < 0) continue
-      y -= b.amp * (1 - Math.exp(-t / 9)) * Math.exp(-t / 75) * 1.35
-    }
-    pts.push(`${x} ${y.toFixed(1)}`)
-  }
-  return 'M' + pts.join(' L')
-}
-const TITLE_TRACE_WIDE = titleTrace([{ at: 150, amp: 9 }, { at: 790, amp: 50 }])
-const TITLE_TRACE_NARROW = titleTrace([{ at: 70, amp: 12 }, { at: 850, amp: 50 }])
 
 /* ---------- HERO ----------
    The layout is the one Ryan chose from makoma.io (13 Nov 2026): the film
@@ -746,21 +719,9 @@ function App() {
         <Hero />
 
         {/* ---------------- WHAT IT DOES ----------------
-            Black, cut hard against the hero film: a centered head with
-            one stress response running behind it, then the three things it
-            does as picture cards. */}
+            Black, cut hard against the hero film: a centered head,
+            then the three things it does as picture cards. */}
         <section className="section does" id="does">
-          {/* a stress response drawn across the page at the title's height,
-              in plain white */}
-          {/* held until it is a third of the way up the screen, so the pen
-              runs while you are looking at it, not while it is still at the
-              bottom edge */}
-          <Reveal className="does__trace" margin="0px 0px -34% 0px">
-            <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
-              <path className="does__trace-ink does__trace-ink--wide" d={TITLE_TRACE_WIDE} />
-              <path className="does__trace-ink does__trace-ink--narrow" d={TITLE_TRACE_NARROW} />
-            </svg>
-          </Reveal>
           <div className="wrap">
             <Reveal className="head head--light">
               <h2 className="display display--light">What it does</h2>
