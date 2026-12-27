@@ -910,7 +910,7 @@ function App() {
 
             <Reveal className="config__panel" delay={90}>
               <p className="config__name">NERVA Ring</p>
-              <h2 className="config__title">Five Finishes</h2>
+              <h2 className="config__title">Ceramic in Five Finishes</h2>
 
               <div className="config__opt">
                 <p className="config__label">Finish. <span>{active.label}</span></p>
