@@ -147,6 +147,10 @@ under 1080px. Every light section opens with a **centered** `.head`.
 4. ~~`#stress`~~ **removed** at Ryan's ask ("we already said what we
    needed to say"). The comparison it drew lives on in the FAQ answer
    "How is it different from other smart rings?".
+   **Items 5 and 6 are switched off for now** at Ryan's ask (27 Dec 2026):
+   `SHOW_INSIDE` in `App.tsx`. Nothing was deleted. True brings back the film,
+   the parts list, the menu link and the hero's "See what's inside" button
+   (meanwhile "See what it does", to `#does`).
 5. **`FilmScroll`.** A full-bleed **exploded view**, scroll-scrubbed on desktop
    (`currentTime` follows scroll), autoplay-loop on touch, poster only under
    reduced motion. See the video notes below before touching it. **Since
@@ -268,6 +272,9 @@ Not referenced any more but still in the repo: `public/nerva-film-*`,
   0 96px }`, not as `scroll-margin` on each `[id]`. Anchors land where they
   did (84px down), and Tab / Shift+Tab never leave the focused control
   under the sticky nav or the launch bar.
+  Since 27 Dec 2026 whole sections (`main > section[id]`) take the 20px back
+  and land flush under the nav: a strip of the orange hero film showed above
+  "Beneath the Surface."
 - **Phone menu**: Escape hands focus back to the toggle; tabbing out of the
   header closes the panel.
 - **Contrast on almond**: Finishes (the tint) has its own `--ink-3`,
