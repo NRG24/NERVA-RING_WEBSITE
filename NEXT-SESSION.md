@@ -272,6 +272,9 @@ Not referenced any more but still in the repo: `public/nerva-film-*`,
   0 96px }`, not as `scroll-margin` on each `[id]`. Anchors land where they
   did (84px down), and Tab / Shift+Tab never leave the focused control
   under the sticky nav or the launch bar.
+  Since 27 Dec 2026 whole sections (`main > section[id]`) take the 20px back
+  and land flush under the nav: a strip of the orange hero film showed above
+  "Beneath the Surface."
 - **Phone menu**: Escape hands focus back to the toggle; tabbing out of the
   header closes the panel.
 - **Contrast on almond**: Finishes (the tint) has its own `--ink-3`,
