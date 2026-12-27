@@ -139,7 +139,7 @@ html { scroll-padding: calc(var(--nav-h) + 20px) 0 96px; }
   margin: 14px auto 0; max-width: 52ch;
   font-size: clamp(1.05rem, 1rem + 0.3vw, 1.2rem); line-height: 1.55;
   color: var(--ink-2);
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 .head--light .head__sub { color: var(--ink-2); }
 
