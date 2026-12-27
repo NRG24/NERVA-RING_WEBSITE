@@ -2,10 +2,11 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { CONTACT_EMAIL, Signup } from './Signup.tsx'
 import { FAQ } from './faq.ts'
 import { SkipLink } from './Chrome.tsx'
-import ringBlue from './assets/ring-blue.webp'
-import ringCoffee from './assets/ring-coffee.webp'
-import ringPink from './assets/ring-pink.webp'
-import ringCeramicBlack from './assets/ring-ceramic-black.webp'
+import ringBlack from './assets/finishes/black.webp'
+import ringBlue from './assets/finishes/blue.webp'
+import ringGold from './assets/finishes/gold.webp'
+import ringPink from './assets/finishes/pink.webp'
+import ringSilver from './assets/finishes/silver.webp'
 import ringMacro from './assets/ring-macro.webp'
 import doesToday from './assets/does-today.webp'
 import benchPhoto from './assets/proto-bench.webp'
@@ -494,11 +495,14 @@ const NAV = [
   { href: '#finish', label: 'Finishes' },
 ]
 
+/* Ryan's renders of 27 Dec 2026, all five shot in the same light. Each
+   swatch is picked off its own render, lit side to shaded side. */
 const FINISHES = [
-  { id: 'ceramic-black', label: 'Black', img: ringCeramicBlack, swatch: 'linear-gradient(140deg,#3a3a3c,#050506 72%)' },
-  { id: 'blue', label: 'Blue', img: ringBlue, swatch: 'linear-gradient(140deg,#3d5f8a,#0a0e14 72%)' },
-  { id: 'coffee', label: 'Coffee', img: ringCoffee, swatch: 'linear-gradient(140deg,#6b4a30,#160f0a 72%)' },
-  { id: 'pink', label: 'Pink', img: ringPink, swatch: 'linear-gradient(140deg,#f4c9d6,#d98fa6 72%)' },
+  { id: 'ceramic-black', label: 'Black', img: ringBlack, swatch: 'linear-gradient(140deg,#3a3a3c,#050506 72%)' },
+  { id: 'blue', label: 'Blue', img: ringBlue, swatch: 'linear-gradient(140deg,#0b3f8c,#01173a 72%)' },
+  { id: 'gold', label: 'Gold', img: ringGold, swatch: 'linear-gradient(140deg,#d9c39b,#7d6237 72%)' },
+  { id: 'pink', label: 'Pink', img: ringPink, swatch: 'linear-gradient(140deg,#e0bcc4,#b07f8a 72%)' },
+  { id: 'silver', label: 'Silver', img: ringSilver, swatch: 'linear-gradient(140deg,#d6d6d8,#6a6d72 72%)' },
 ] as const
 
 /* the sensing stack, read like a bill of materials: the part number owns
@@ -896,8 +900,8 @@ function App() {
                 <img
                   key={active.id}
                   src={active.img}
-                  width={1400}
-                  height={1270}
+                  width={1600}
+                  height={1600}
                   loading="lazy"
                   alt={`The NERVA Ring in ${active.label.toLowerCase()}, showing the internal flex PCB and its green and red optical sensor LEDs.`}
                 />
@@ -906,12 +910,12 @@ function App() {
 
             <Reveal className="config__panel" delay={90}>
               <p className="config__name">NERVA Ring</p>
-              <h2 className="config__title">Ceramic in Four Finishes</h2>
+              <h2 className="config__title">Five Finishes</h2>
 
               <div className="config__opt">
                 <p className="config__label">Finish. <span>{active.label}</span></p>
                 {/* toggle buttons, not role="radio": a radiogroup promises arrow
-                    keys and a roving tab stop, and these are four plain buttons */}
+                    keys and a roving tab stop, and these are plain buttons */}
                 <div className="swatches" role="group" aria-label="Ring finish">
                   {FINISHES.map((f) => (
                     <button

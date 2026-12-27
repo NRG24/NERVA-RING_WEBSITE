@@ -13,7 +13,7 @@ import { SiteHeader, SiteFooter, SkipLink } from './Chrome.tsx'
 import { CONTACT_EMAIL } from './Signup.tsx'
 import benchPhoto from './assets/proto-bench.webp'
 import handPhoto from './assets/proto-hand.webp'
-import ringRender from './assets/ring-ceramic-black.webp'
+import ringRender from './assets/finishes/black.webp'
 
 const UPDATED = '16 October 2026'
 
@@ -32,7 +32,7 @@ const FACTS: [string, ReactNode][] = [
 const IMAGES = [
   { src: benchPhoto, w: 1200, h: 1600, kind: 'Photograph', name: 'Bench prototype', alt: 'The NERVA Ring bench prototype standing on a dark table, its green LED lit inside the black ceramic band.', file: 'nerva-ring-bench-prototype.webp' },
   { src: handPhoto, w: 768, h: 1024, kind: 'Photograph', name: 'Prototype in hand', alt: 'The prototype resting in an open palm.', file: 'nerva-ring-in-hand.webp' },
-  { src: ringRender, w: 1400, h: 1270, kind: 'Render', name: 'Black ceramic', alt: 'A render of the NERVA Ring in black ceramic, showing the flex PCB inside the band.', file: 'nerva-ring-render-black.webp' },
+  { src: ringRender, w: 1600, h: 1600, kind: 'Render', name: 'Black ceramic', alt: 'A render of the NERVA Ring in black ceramic, showing the flex PCB inside the band.', file: 'nerva-ring-render-black.webp' },
 ] as const
 
 export default function Press() {

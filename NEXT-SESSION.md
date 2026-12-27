@@ -170,7 +170,9 @@ under 1080px. Every light section opens with a **centered** `.head`.
 7. **`#finish`.** A product configurator like the reference: render big on the
    left; name, circular swatches (`aria-pressed`), "Finish. {name}", the build
    meter (counted off `LEDGER`, so it cannot drift) and a black pill CTA.
-   Since 8 Nov 2026 the swatches double as a vote that goes in with the
+   Five finishes since 27 Dec 2026, from Ryan's renders in
+   `src/assets/finishes/`; the title dropped "Ceramic" because the gold and
+   silver may not be. Since 8 Nov 2026 the swatches double as a vote that goes in with the
    signup (`fields[finish]`).
    Inside, Finishes and the signup bands (`.cta__grid`: here, /waitlist
    and /subscribed) keep their two columns down to 761px (Finishes
@@ -342,8 +344,8 @@ Not referenced any more but still in the repo: `public/nerva-film-*`,
   are exactly what he had taken off /prototype earlier. The meter lives in
   Finishes only.
 - **The finish vote.** A swatch click sets `voted`; from then the signup
-  form carries `fields[finish]` (`ceramic-black`, `blue`, `coffee` or
-  `pink`), and the band shows "Your pick: {finish}" with a Change link. The
+  form carries `fields[finish]` (`ceramic-black`, `blue`, `gold`,
+  `pink` or `silver`; `coffee` was offered until 27 Dec 2026), and the band shows "Your pick: {finish}" with a Change link. The
   Worker passes it to Kit untouched in the 307 and does not store it in
   D1. **Kit only keeps it once a custom field named `finish` exists**
   (Subscribers, open any subscriber, Add a new field), the same as
@@ -517,7 +519,7 @@ sign-in steps are in `launch/PLAN.md`.
 8. `src/shopify.ts` defaults to Storefront API `2026-07`. Check Shopify's
    release calendar before switching the store on; a version older than a year
    stops being served.
-9. Main site shows Black/Blue/Coffee/Pink ceramic; the store preview still
+9. Main site shows Black/Blue/Gold/Pink/Silver; the store preview still
    offers Graphite/Champagne Gold. Two different product lines.
 10. `hello@nervaring.com` was replaced by `nervaring@gmail.com`. Confirm the
     domain `nervaring.com` itself is live: it is hardcoded in canonical, OG,
