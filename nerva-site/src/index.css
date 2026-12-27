@@ -380,7 +380,7 @@ main > section[id] { scroll-margin-top: -20px; }
 
 /* ------------------------------------------------------------
    WHAT IT DOES
-   Black, cut hard against the hero film. The app films were shot on
+   Black, cut hard against the hero film. The app screens are set on
    black, so the phones come straight up out of the ground.
    ------------------------------------------------------------ */
 .does { padding-top: clamp(64px, 8vw, 120px); }

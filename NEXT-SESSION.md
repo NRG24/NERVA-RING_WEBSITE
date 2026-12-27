@@ -105,24 +105,15 @@ under 1080px. Every light section opens with a **centered** `.head`.
    features: one rounded card per feature, picture on top at 4:5, channel
    stroke, heading and Ryan's copy under it. Three across above 1080px, a
    scroll-snap row you swipe below it (next card peeks in). Pictures:
-   `does-today` (Today screen) and `does-ring` (silver ring) are cut from
-   Ryan's app-and-ring render (`ring-app.webp`, now only in git history);
-   the breathing card is a **looping film**, `public/nerva-breathe.mp4`
-   (89KB, 10s at 25fps, faststart). Since 3 Nov 2026 it is made from Ryan's
-   night-theme mockup `nerva_breathe_night.webp` (repo root, 1.7MB, 250
-   frames with alpha; the older purple one, `nerva_breathe_phone.webp`, is
-   still beside it): each frame set on a dark radial backdrop at 746x932,
-   the phone at native size (566 wide) placed at +90+42, so the blue bpm
-   panel starts at the card's bottom edge and the breath line, which dips
-   to y 889 of the phone, stays in frame. The film starts at the mockup's
-   frame 10, where the word is a clean "In" (frame 0 catches the In/Out
-   crossfade), and the poster is that frame. The mockup's countdown jumps
-   1:39 to 1:49 at the loop point; that is in Ryan's file.
-   The Today card (`src/assets/does-today.webp`, 746x932) is Ryan's
-   night-theme Today mockup framed exactly the same way (phone scaled to
-   566 wide, at +90+42 on the same backdrop), so the two phones match. `CardFilm` fetches it only when the card
+   `src/assets/does-today.webp` and `src/assets/does-breathe.webp` (746x932)
+   are Ryan's app mockups of 27 Dec 2026, both framed the same: phone 508
+   wide at +119+42 on one dark radial backdrop, a size chosen so the stress
+   card and the bpm reading are not cut off. The breathing one came as a
+   still; the looping film it replaced (`public/nerva-breathe.mp4`) is in
+   git history, and its older mockups are still in the repo root. The third
+   card is a film, `public/nerva-hand.mp4`. `CardFilm` fetches it only when the card
    is on screen, pauses it off screen, and never loads it under reduced
-   motion, where `nerva-breathe-poster.webp` (frame 0) stands in. An earlier version put the whole render full
+   motion, where the poster stands in. An earlier version put the whole render full
    width with a spotlight driven by tabs; Ryan preferred cards. **Better
    picture to ask Ryan for:** a Body/steps screen or the ring on a hand for
    the third card.
