@@ -42,6 +42,11 @@ function Reveal({ children, className = '', delay = 0 }: {
   )
 }
 
+/* Inside the band: the exploded film and the parts list. Off for now at
+   Ryan's ask (27 Dec 2026). Set this to true and the section, its menu link
+   and the hero's "See what's inside" button all come back. */
+const SHOW_INSIDE: boolean = false
+
 /* ---------- HERO ----------
    The layout is the one Ryan chose from makoma.io (13 Nov 2026): the film
    fills the first screen, the headline sits at the top and the three ways
@@ -123,7 +128,9 @@ function Hero() {
         <div className="hero__acts">
           <a className="btn hero__cta" href="#follow">Get launch updates</a>
           <div className="hero__pair">
-            <a className="btn hero__alt" href="#inside">See what’s inside</a>
+            {SHOW_INSIDE
+              ? <a className="btn hero__alt" href="#inside">See what’s inside</a>
+              : <a className="btn hero__alt" href="#does">See what it does</a>}
             <a className="btn hero__alt" href="/prototype">See the prototype</a>
           </div>
         </div>
@@ -482,7 +489,7 @@ const DOES = [
 const NAV = [
   { href: '#does', label: 'What it does' },
   { href: '#signals', label: 'Signals' },
-  { href: '#inside', label: 'Inside' },
+  ...(SHOW_INSIDE ? [{ href: '#inside', label: 'Inside' }] : []),
   { href: '#build', label: 'Progress' },
   { href: '#finish', label: 'Finishes' },
 ]
@@ -794,10 +801,10 @@ function App() {
             part while it holds apart. Everywhere else (touch, narrower,
             reduced motion) the film plays as before and the section below
             lists the parts. */}
-        <FilmScroll labeled={labeledFilm} />
+        {SHOW_INSIDE && <FilmScroll labeled={labeledFilm} />}
 
         {/* ---------------- INSIDE THE BAND (black) ---------------- */}
-        {!labeledFilm && (
+        {SHOW_INSIDE && !labeledFilm && (
         <section className="inside" id="inside">
           <div className="wrap">
             <Reveal className="head head--light">
