@@ -128,6 +128,8 @@ under 1080px. Every light section opens with a **centered** `.head`.
    the third card.
    The skin-conductance line behind the title came off at Ryan's ask
    (27 Dec 2026); the signal lives in the next section only.
+   The head reads "Beneath the Surface." with "Understand Your Signals:"
+   under it (`.head__lead`) and no paragraph: Ryan's own words, 27 Dec 2026.
 3. **`#signals`.** The skin-conductance record is the edge between a white
    half and a black half, solid and the full width of the window
    (`src/SkinSignal.tsx`). The headline stands over its calm part, the burst

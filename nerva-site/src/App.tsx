@@ -724,12 +724,8 @@ function App() {
         <section className="section does" id="does">
           <div className="wrap">
             <Reveal className="head head--light">
-              <h2 className="display display--light">What it does</h2>
-              <p className="head__sub">
-                NERVA Ring is continuously monitoring your nervous system. Unlike
-                other wearables that are mainly beneficial to athletes, NERVA Ring
-                is tuned specifically for you.
-              </p>
+              <h2 className="display display--light">Beneath the Surface.</h2>
+              <p className="head__lead">Understand Your Signals:</p>
             </Reveal>
           </div>
 
