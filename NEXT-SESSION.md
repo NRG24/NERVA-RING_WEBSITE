@@ -171,8 +171,8 @@ under 1080px. Every light section opens with a **centered** `.head`.
    left; name, circular swatches (`aria-pressed`), "Finish. {name}", the build
    meter (counted off `LEDGER`, so it cannot drift) and a black pill CTA.
    Five finishes since 27 Dec 2026, from Ryan's renders in
-   `src/assets/finishes/`; the title dropped "Ceramic" because the gold and
-   silver may not be. Since 8 Nov 2026 the swatches double as a vote that goes in with the
+   `src/assets/finishes/`. Ryan chose the title "Ceramic in Five Finishes".
+   Since 8 Nov 2026 the swatches double as a vote that goes in with the
    signup (`fields[finish]`).
    Inside, Finishes and the signup bands (`.cta__grid`: here, /waitlist
    and /subscribed) keep their two columns down to 761px (Finishes
@@ -519,7 +519,7 @@ sign-in steps are in `launch/PLAN.md`.
 8. `src/shopify.ts` defaults to Storefront API `2026-07`. Check Shopify's
    release calendar before switching the store on; a version older than a year
    stops being served.
-9. Main site shows Black/Blue/Gold/Pink/Silver; the store preview still
+9. Main site shows Black/Blue/Gold/Pink/Silver ceramic; the store preview still
    offers Graphite/Champagne Gold. Two different product lines.
 10. `hello@nervaring.com` was replaced by `nervaring@gmail.com`. Confirm the
     domain `nervaring.com` itself is live: it is hardcoded in canonical, OG,
