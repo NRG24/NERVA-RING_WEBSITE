@@ -587,8 +587,9 @@ main > section[id] { scroll-margin-top: -20px; }
 }
 .config__stage {
   aspect-ratio: 1 / 0.92;
-  /* the studio ground the renders were shot against */
-  background: radial-gradient(130% 110% at 50% 22%, #8f9398 0%, #7c8085 46%, #62666b 100%);
+  /* the renders' own ground, dark above and grey below, so switching
+     finish never flashes a lighter box */
+  background: linear-gradient(#010101 20%, #34373a 38%, #5a5e61 60%, #2f3133);
 }
 .config__stage img { object-position: center 40%; animation: ringIn 0.6s var(--ease); }
 @keyframes ringIn { from { opacity: 0; transform: scale(1.02); } to { opacity: 1; transform: none; } }
@@ -953,7 +954,9 @@ main > section[id] { scroll-margin-top: -20px; }
 
   :root { --radius-lg: 22px; }
 
+  /* five across, down to a 320px screen */
   .swatch { width: 46px; height: 46px; }
+  .swatches { gap: 12px; }
   .cards { grid-auto-columns: 80%; margin: 0 -20px; padding: 0 20px 6px; scroll-padding: 0 20px; }
 
   .titleblock { grid-template-columns: 1fr; }
