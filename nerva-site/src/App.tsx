@@ -8,6 +8,7 @@ import ringGold from './assets/finishes/gold.webp'
 import ringPink from './assets/finishes/pink.webp'
 import ringSilver from './assets/finishes/silver.webp'
 import ringMacro from './assets/ring-macro.webp'
+import doesBreathe from './assets/does-breathe.webp'
 import doesToday from './assets/does-today.webp'
 import benchPhoto from './assets/proto-bench.webp'
 import { Mark } from './Mark.tsx'
@@ -453,18 +454,16 @@ function FilmScroll({ labeled }: { labeled: boolean }) {
    2026). There are no icons either, because three stock glyphs beside
    three headings is the feature grid this avoids. */
 /* Each feature is a card with its own picture, the way Oura, Ultrahuman
-   and RingConn lay theirs out. The Today screen is Ryan's night-theme
-   mockup (3 Nov 2026), framed exactly like the breathing film (phone 566
-   wide at +90+42 on the same dark backdrop) so the two phones match; the
-   breathing card is Ryan's animated mockup, set on the same dark backdrop
-   and cut to a small looping film; the hand is his `NERVA_m04_orange`,
+   and RingConn lay theirs out. The two app screens are Ryan's
+   mockups of 27 Dec 2026, both framed the same (phone 508 wide at
+   +119+42 on one dark backdrop) so the two phones match; the hand is his `NERVA_m04_orange`,
    run forward then back so it loops without a jump. */
 const DOES = [
   {
     k: 'Gas pedal and brake',
     channel: 'gold',
     img: doesToday, w: 746, h: 932,
-    alt: 'The NERVA app on a phone, the Today screen in its night theme, with demo data: back down in 9 minutes, a reserve of 39, today at 1.4 times the usual load, a week that has been running down, and two spikes in the day so far.',
+    alt: 'The NERVA app on a phone, the Today screen with demo data: a reserve of 51, marked depleting, on a two-week line that has dropped below the usual 65. Under it, a card reads Within your baseline, with buttons for a three minute stress check and a three minute breathing session.',
     body: (
       <> Measures how long your <b className="abbr">SNS</b> or <b className="abbr">PNS</b> is engaged so you keep a steady flow and avoid burnout.</>
     ),
@@ -472,9 +471,8 @@ const DOES = [
   {
     k: 'In-app breathing exercises',
     channel: 'sensor',
-    img: '/nerva-breathe-poster.webp', w: 746, h: 932,
-    video: '/nerva-breathe.mp4',
-    alt: 'The NERVA app on a phone during a breathing exercise, in its night theme: breathe 5 seconds in and 5 seconds out. The word changes between In and Out, the screen fills with blue on each breath in and drains on each breath out, and a line traces the breaths.',
+    img: doesBreathe, w: 746, h: 932,
+    alt: 'The NERVA app on a phone during a breathing exercise: the word Out on an amber screen with a wavy top edge, 1:49 on the clock and a heart rate of 75 bpm.',
     body: <>Exercises to train your nervous system and manage stress. Measures your ability to downregulate your nervous system so you can track progress.</>,
   },
   {
