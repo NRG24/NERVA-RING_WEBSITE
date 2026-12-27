@@ -181,11 +181,14 @@ under 1080px. Every light section opens with a **centered** `.head`.
    `nerva-ring-overview.md` or the site's disclaimers; nothing about price,
    subscription or phone compatibility until those are decided.
 9. **`#follow`.** Kit email capture on black. Beside it, since 24 Dec
-   2026, plays `nerva-mark.mp4`: the first 7.1s of Ryan's `NERVA_outro.mp4`,
-   cropped square, the ring turning over an orange sun. It replaced the
-   blueprint drawing, which /subscribed and /buy still use. Since 8 Nov 2026
-   it makes the same offer as /waitlist, in the same words: the Kickstarter
-   in early 2027 and the three perks (`.perks`, shared, in index.css).
+   2026, plays `nerva-mark.mp4`: the first 7.1s (171 frames, up to the fade) of
+   Ryan's `NERVA_outro_v2.mp4` (27 Dec 2026; v1 had an orange glow on the
+   pulse line), the middle 1080px square, the ring turning over an orange
+   sun. The poster and still are the same frames in both. It replaced the
+   blueprint drawing, which /subscribed and /buy still use. The Kickstarter
+   line and the three perks came off this section at Ryan's ask (27 Dec 2026):
+   headline, form, small print, nothing else. /waitlist still has them
+   (`.perks`, in index.css).
 10. Footer as an engineering **title block**. Cell spans must tile each row of
    the 6-column grid exactly or the leftover gap prints as a solid hairline.
    From 621 to 1080px it is three equal columns, because every partial row

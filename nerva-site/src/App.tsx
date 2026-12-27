@@ -984,19 +984,6 @@ function App() {
               <h2 className="display display--light">
                 See it go from a schematic to a working prototype.
               </h2>
-              {/* the same offer, in the same words, as /waitlist: the list is
-                  how the Kickstarter launch reaches people first */}
-              <p className="cta__lede">
-                It launches on Kickstarter in early 2027.
-              </p>
-              <ul className="perks">
-                <li>Hear about the launch before it goes public.</li>
-                <li>First pick of the limited early-bird tier.</li>
-                <li>
-                  Share your link to move up the list. The front of the list gets first
-                  pick of beta-tester spots.
-                </li>
-              </ul>
               {voted && (
                 <p className="cta__pick">
                   <span className="cta__pick-swatch" style={{ background: active.swatch }} aria-hidden="true" />
