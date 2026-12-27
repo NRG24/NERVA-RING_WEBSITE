@@ -706,7 +706,7 @@ main > section[id] { scroll-margin-top: -20px; }
 }
 .cta__lede { margin: 22px 0 0; color: rgba(255, 255, 255, 0.72); font-size: 1.12rem; max-width: 48ch; }
 
-/* what joining gets you, on the main page's band and on /waitlist: three
+/* what joining gets you, on /waitlist: three
    short plain lines with air between them. No markers: the short stroke
    that keyed each line read as an em dash at a glance. */
 .perks { list-style: none; margin: 24px 0 0; padding: 0; max-width: 46ch; }
